@@ -1,10 +1,16 @@
-# Need2Node
+<p align="center">
+  <img src="assets/banner.svg" alt="Need2Node: a shared language for product teams and their AI helpers. Helping people and AI agents trace work back to real needs." width="100%">
+</p>
 
-*A shared language for product teams and their AI helpers.*
+<p align="center">
+  <img src="https://img.shields.io/badge/metamodel-v0.4.0-00C843?style=flat-square&labelColor=15181B&color=00C843" alt="Metamodel v0.4.0">
+  <img src="https://img.shields.io/badge/types-29-00C843?style=flat-square&labelColor=15181B&color=00C843" alt="29 types">
+  <img src="https://img.shields.io/badge/rules-42-00C843?style=flat-square&labelColor=15181B&color=00C843" alt="42 rules">
+  <img src="https://img.shields.io/badge/status-draft-26282B?style=flat-square&labelColor=15181B" alt="Status: draft">
+  <img src="https://img.shields.io/badge/model-agnostic-yes-00C843?style=flat-square&labelColor=15181B&color=00C843" alt="Model-agnostic">
+</p>
 
-Helping people and AI agents trace work back to real needs.
-
----
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
 ## Why Need2Node is necessary
 
@@ -85,6 +91,8 @@ types/*.atd.yaml        # one Artifact Type Definition (ATD) per type
 scripts/check.py        # consistency checker
 CLAUDE.md               # context for AI coding agents
 docs/ARCHITECTURE.md    # target architecture: model-agnostic core, MCP server, generated adapters, profiles
+docs/BRAND.md           # colours, logo and type
+assets/                 # logo, banner and divider (SVG)
 ```
 
 ## Quick start
@@ -150,3 +158,10 @@ Outcome-level and Guardrail-level tests are always owned by people.
 - Implement the TR-38 and TR-43 custom checks
 - Generate readable cards from the YAML
 - Add a change-record format for agent changes (target outcome, eval delta, guardrails, evidence)
+
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
+
+<p align="center">
+  <img src="assets/logo.svg" alt="Need2Node logo" width="56"><br>
+  <b>Need2Node</b> · by Bozee
+</p>
