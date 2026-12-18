@@ -84,6 +84,7 @@ metamodel.yaml          # layers, conventions, relationship verbs, type index, t
 types/*.atd.yaml        # one Artifact Type Definition (ATD) per type
 scripts/check.py        # consistency checker
 CLAUDE.md               # context for AI coding agents
+docs/ARCHITECTURE.md    # target architecture: model-agnostic core, MCP server, generated adapters, profiles
 ```
 
 ## Quick start

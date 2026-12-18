@@ -13,6 +13,7 @@ Chain: Market → Job → Job Step → Desired Outcome → Capability → Soluti
 metamodel.yaml          # single source of truth: layers, conventions, verbs, type index, tests, rules, views
 types/*.atd.yaml        # one Artifact Type Definition (ATD) per type
 scripts/check.py        # consistency checker: python3 -I scripts/check.py metamodel.yaml
+docs/ARCHITECTURE.md    # target architecture; read before adding tooling
 ```
 Status: metamodel v0.4.0. Only `types/capability.atd.yaml` is written so far; 28 ATDs remain.
 
