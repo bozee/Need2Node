@@ -16,6 +16,20 @@ Every artifact type (Job, Capability, Feature, Story, Test and others) has one d
 - **Traceability.** Every story traces back to a real customer outcome, and every outcome forward to the work that serves it.
 - **Checkable.** The definitions are YAML, so tools and AI agents can validate artifacts, not just people.
 
+## Why it matters for AI-assisted development
+AI agents can now write stories, specs, code and tests quickly. Speed isn't the hard part any more. The hard part is making sure the work stays **correct, connected and tied to a real need**. Need2Node aims to help with that.
+
+| Challenge with AI agents | How Need2Node helps |
+|---|---|
+| Agents work best with clear, precise context | Every artifact type has one written definition, with patterns, required fields and examples an agent can follow |
+| Different agents (and people) use words differently | One shared vocabulary: a "Capability" or "Feature" means the same thing everywhere |
+| Generated work can drift from what users actually need | Traceability rules require each story to connect back to a desired outcome |
+| Plausible-sounding output can still be wrong or incomplete | Definitions are YAML, so a checker can flag missing links, broken chains and untested work |
+| Hand-offs between agents lose context | Artifacts carry their links, so the next agent (or person) can see why something exists |
+| Humans need to stay in control | Outcomes and capabilities are set and reviewed by people; agents help fill in the detail below them |
+
+In short: people decide **what matters and why**, and AI helps with **how**, inside a structure everyone can check.
+
 ## The chain
 ```
 Market → Job → Job Step → Desired Outcome → Capability → Solution
