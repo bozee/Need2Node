@@ -45,6 +45,61 @@ Read it top to bottom: people and agents come in through the web app, the comman
 
 **The rule:** dependencies point inward. Outer layers depend on the core; the core never depends on them.
 
+### 3.1 Architectural style: hexagonal (ports and adapters)
+
+Need2Node follows the **hexagonal architecture** (ports and adapters), in line with **clean architecture**'s dependency rule. The metamodel and its rules form the domain at the centre. The domain defines **ports**, which are interfaces it owns. **Adapters** outside the hexagon plug into those ports, so any adapter can be replaced without changing the domain.
+
+```mermaid
+flowchart LR
+    subgraph DRIVING["Driving adapters: call in"]
+        WEB["Web app"]
+        CLI["Command line"]
+        MCPA["MCP server"]
+    end
+    subgraph HEX["Need2Node hexagon"]
+        IN(["Driving ports<br/>validate · trace · render · propose_change"])
+        subgraph APP["Application services"]
+            POL["Compliance policies<br/>profiles + QMS mappings, loaded as data"]
+            subgraph DOM["Domain"]
+                CORE["Metamodel · type definitions · rules · ownership"]
+            end
+        end
+        OUT(["Driven ports<br/>ArtifactStore · AuditLog · ModelGateway · DocumentRenderer"])
+    end
+    subgraph DRIVEN["Driven adapters: called out to"]
+        GIT["Git repository"]
+        DB["Database / append-only log"]
+        LLM["Any LLM provider"]
+        TPL["Customer document templates"]
+    end
+    WEB --> IN
+    CLI --> IN
+    MCPA --> IN
+    IN --> APP
+    APP --> OUT
+    OUT --> GIT
+    OUT --> DB
+    OUT --> LLM
+    OUT --> TPL
+```
+
+| Part | In Need2Node |
+|---|---|
+| **Domain** | The metamodel: types, relationship verbs, traceability rules, ownership levels |
+| **Application services** | Validate, trace, render, the ownership guard and the improvement loop. Compliance profiles and quality-system mappings are applied here as **policies loaded from data**, so the domain stays free of any one regulation. |
+| **Driving ports** | The operations the outside world can request: `validate`, `trace_up` / `trace_down`, `render_card`, `propose_change` |
+| **Driving adapters** | Web app, command line, MCP server |
+| **Driven ports** | Interfaces the application needs: `ArtifactStore`, `AuditLog`, `ModelGateway`, `DocumentRenderer` |
+| **Driven adapters** | Git for artifacts, a database for the inbox and append-only audit log, any LLM provider behind the model gateway, and each customer's document templates |
+
+**What this buys us**
+- **Swap the model:** a new LLM provider is a new `ModelGateway` adapter.
+- **Swap the storage:** artifacts could live in Git today and in Jira or a requirements tool tomorrow, through a new `ArtifactStore` adapter. This is how Need2Node can sit on top of existing tools rather than replace them.
+- **Swap the channel:** the web app, command line and MCP server all call the same driving ports, so the rules are enforced identically everywhere.
+- **Test the domain alone:** the rules can be tested without a database, a UI or a model.
+
+**A note on the word "adapter".** The generated instruction files (CLAUDE.md, AGENTS.md, editor rules; section 12) are a different kind of adapter. They don't plug into a port. They are documentation generated from the domain, telling an outside AI agent how to drive Need2Node through the MCP server correctly.
+
 ## 4. The core: from need to node
 
 The core defines the chain every product follows, from the customer's need down to running code, with tests checking every layer.
