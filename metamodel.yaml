@@ -7,7 +7,7 @@
 # =========================================================
 
 metamodel: Need2Node
-version: 0.3.0
+version: 0.4.0
 owner: Sarb
 status: Draft
 
@@ -16,7 +16,7 @@ status: Draft
 # ---------------------------------------------------------
 layers:
   - id: problem
-    description: Customer need, independent of any solution
+    description: Customer need, independent of any solution. The "what" - owned by people.
   - id: solution
     description: What must be possible, and how the product delivers it
   - id: implementation
@@ -72,7 +72,7 @@ relationshipVerbs:
   comprises:     {inverse: includedIn, meaning: "Solution comprises Products"}
   hasFeature:    {inverse: featureOf,     meaning: "Product has Features"}
   enables:       {inverse: enabledBy,     meaning: "Feature enables a Capability"}
-  constrains:    {inverse: constrainedBy, meaning: "NFR constrains a Product, Feature, System or Service"}
+  constrains:    {inverse: constrainedBy, meaning: "NFR constrains a Product, Feature, System or Service; Emotional/Social Job constrains a Job or Job Step"}
   implements:    {inverse: implementedBy, meaning: "Story implements a Feature; Technical Story may implement an NFR"}
   forUser:       {inverse: userOf,        meaning: "User Story is for a User"}
   represents:    {inverse: representedBy, meaning: "User represents a Job Executor or Job Step Executor"}
@@ -128,43 +128,67 @@ views:
 # e.g. TST-004 (level: Capability). Do not use CT-, FT-, ST- prefixes.
 
 # ---------------------------------------------------------
+# 3d. Ownership (who may change an artifact of each type)
+#     Source: "Self-Improving Agents Through Jobs-to-be-Done" (Singh, 2026).
+#     People own WHAT the job is; agents own HOW it is done.
+# ---------------------------------------------------------
+mutability:
+  human:
+    description: Only people create, change or retire it. Changing it changes what the work is for.
+    agent: none
+  humanApproval:
+    description: Agents may change details and propose additions or removals; people approve any add or remove.
+    agent: [edit, propose]
+  agentPropose:
+    description: Agents may propose new instances from evidence; never edit or delete existing ones. People confirm.
+    agent: [propose]
+  agent:
+    description: Agents may create, edit and retire freely, within the rules and guardrails.
+    agent: [create, edit, retire]
+
+# Every agent-made change must name the Desired Outcome it targets and pass
+# all Emotional/Social Job guardrails (see check: mutabilityRespected).
+
+# ---------------------------------------------------------
 # 4. Type index
 # ---------------------------------------------------------
 types:
   # Problem layer
-  Market:               {prefix: MKT,  layer: problem,        file: types/market.atd.yaml}
-  Job:                  {prefix: JOB,  layer: problem,        file: types/job.atd.yaml}
-  JobExecutor:          {prefix: JEX,  layer: problem,        file: types/job-executor.atd.yaml}
-  JobStep:              {prefix: STEP, layer: problem,        file: types/job-step.atd.yaml}
-  JobStepExecutor:      {prefix: JSX,  layer: problem,        file: types/job-step-executor.atd.yaml}
-  DesiredOutcome:       {prefix: DO,   layer: problem,        file: types/desired-outcome.atd.yaml}
+  Market:               {prefix: MKT,  layer: problem,        file: types/market.atd.yaml, mutability: human}
+  Job:                  {prefix: JOB,  layer: problem,        file: types/job.atd.yaml, mutability: human}
+  JobExecutor:          {prefix: JEX,  layer: problem,        file: types/job-executor.atd.yaml, mutability: human}
+  JobStep:              {prefix: STEP, layer: problem,        file: types/job-step.atd.yaml, mutability: humanApproval}
+  JobStepExecutor:      {prefix: JSX,  layer: problem,        file: types/job-step-executor.atd.yaml, mutability: human}
+  DesiredOutcome:       {prefix: DO,   layer: problem,        file: types/desired-outcome.atd.yaml, mutability: agentPropose}
+  EmotionalJob:         {prefix: EJ,   layer: problem,        file: types/emotional-job.atd.yaml, mutability: human}
+  SocialJob:            {prefix: SJ,   layer: problem,        file: types/social-job.atd.yaml, mutability: human}
 
   # Solution layer
-  Capability:           {prefix: CAP,  layer: solution,       file: types/capability.atd.yaml}
-  PerformanceCriterion: {prefix: PC,   layer: solution,       file: types/performance-criterion.atd.yaml}
-  FeatureCriterion:     {prefix: FC,   layer: solution,       file: types/feature-criterion.atd.yaml}
-  Solution:             {prefix: SOL,  layer: solution,       file: types/solution.atd.yaml}
-  Product:              {prefix: PROD, layer: solution,       file: types/product.atd.yaml}
-  Feature:              {prefix: FEAT, layer: solution,       file: types/feature.atd.yaml}
-  NFR:                  {prefix: NFR,  layer: solution,       file: types/nfr.atd.yaml}
-  Architecture:         {prefix: ARCH, layer: solution,       file: types/architecture.atd.yaml}
+  Capability:           {prefix: CAP,  layer: solution,       file: types/capability.atd.yaml, mutability: humanApproval}
+  PerformanceCriterion: {prefix: PC,   layer: solution,       file: types/performance-criterion.atd.yaml, mutability: humanApproval}
+  FeatureCriterion:     {prefix: FC,   layer: solution,       file: types/feature-criterion.atd.yaml, mutability: agent}
+  Solution:             {prefix: SOL,  layer: solution,       file: types/solution.atd.yaml, mutability: humanApproval}
+  Product:              {prefix: PROD, layer: solution,       file: types/product.atd.yaml, mutability: humanApproval}
+  Feature:              {prefix: FEAT, layer: solution,       file: types/feature.atd.yaml, mutability: agent}
+  NFR:                  {prefix: NFR,  layer: solution,       file: types/nfr.atd.yaml, mutability: humanApproval}
+  Architecture:         {prefix: ARCH, layer: solution,       file: types/architecture.atd.yaml, mutability: humanApproval}
 
   # Implementation layer
-  User:                 {prefix: USR,  layer: implementation, file: types/user.atd.yaml}
-  UserStory:            {prefix: US,   layer: implementation, file: types/user-story.atd.yaml}
-  TechnicalStory:       {prefix: TS,   layer: implementation, file: types/technical-story.atd.yaml}
-  AcceptanceCriterion:  {prefix: AC,   layer: implementation, file: types/acceptance-criterion.atd.yaml}
-  Scenario:             {prefix: SCN,  layer: implementation, file: types/scenario.atd.yaml}
-  System:               {prefix: SYS,  layer: implementation, file: types/system.atd.yaml}
-  Service:              {prefix: SVC,  layer: implementation, file: types/service.atd.yaml}
-  API:                  {prefix: API,  layer: implementation, file: types/api.atd.yaml}
-  DataStore:            {prefix: DS,   layer: implementation, file: types/data-store.atd.yaml}
-  Integration:          {prefix: INT,  layer: implementation, file: types/integration.atd.yaml}
-  Component:            {prefix: CMP,  layer: implementation, file: types/component.atd.yaml}
-  Code:                 {prefix: CODE, layer: implementation, file: types/code.atd.yaml}
+  User:                 {prefix: USR,  layer: implementation, file: types/user.atd.yaml, mutability: humanApproval}
+  UserStory:            {prefix: US,   layer: implementation, file: types/user-story.atd.yaml, mutability: agent}
+  TechnicalStory:       {prefix: TS,   layer: implementation, file: types/technical-story.atd.yaml, mutability: agent}
+  AcceptanceCriterion:  {prefix: AC,   layer: implementation, file: types/acceptance-criterion.atd.yaml, mutability: agent}
+  Scenario:             {prefix: SCN,  layer: implementation, file: types/scenario.atd.yaml, mutability: agent}
+  System:               {prefix: SYS,  layer: implementation, file: types/system.atd.yaml, mutability: humanApproval}
+  Service:              {prefix: SVC,  layer: implementation, file: types/service.atd.yaml, mutability: agent}
+  API:                  {prefix: API,  layer: implementation, file: types/api.atd.yaml, mutability: agent}
+  DataStore:            {prefix: DS,   layer: implementation, file: types/data-store.atd.yaml, mutability: agent}
+  Integration:          {prefix: INT,  layer: implementation, file: types/integration.atd.yaml, mutability: agent}
+  Component:            {prefix: CMP,  layer: implementation, file: types/component.atd.yaml, mutability: agent}
+  Code:                 {prefix: CODE, layer: implementation, file: types/code.atd.yaml, mutability: agent}
 
   # Verification layer
-  Test:                 {prefix: TST,  layer: verification,   file: types/test.atd.yaml}
+  Test:                 {prefix: TST,  layer: verification,   file: types/test.atd.yaml, mutability: agent}
 
 # ---------------------------------------------------------
 # 5. Test classification
@@ -184,6 +208,8 @@ test:
     Integration: {verifies: [Integration, API]}
     Component:   {verifies: [Service, Component, DataStore]}
     Unit:        {verifies: [Code]}
+    Guardrail:   {verifies: [EmotionalJob, SocialJob]}   # hard pass/fail, never a weighted score
+  humanOwnedLevels: [Outcome, Guardrail]   # agents never write or see these holdout tests
   qualities: [Functional, Performance, Security, Reliability, Availability,
               Scalability, Accessibility, Usability, Privacy, Compliance, Recovery]
 
@@ -528,6 +554,29 @@ traceability:
     where: {testLevel: Story}
     min: 1
 
+  - id: TR-41
+    kind: local
+    description: Every emotional or social job constrains a job or job step
+    from: [EmotionalJob, SocialJob]
+    via: constrains
+    to: [Job, JobStep]
+    min: 1
+
+  - id: TR-42
+    kind: incoming
+    description: Every emotional or social job is enforced by a pass/fail guardrail test
+    from: [EmotionalJob, SocialJob]
+    via: verifiedBy
+    to: Test
+    where: {testLevel: Guardrail}
+    min: 1
+
+  - id: TR-43
+    kind: check
+    description: Agents change only what their type's mutability allows, and every agent change names a target outcome
+    from: "*"
+    check: mutabilityRespected
+
 # Not verified by Test, by design:
 #   Market, Job, JobExecutor, JobStep, JobStepExecutor, User
 #     -> need/context artifacts; validated by research, not tests
@@ -543,6 +592,13 @@ checks:
       For each Test, every artifact it verifies must be one of the
       types listed under test.levels[<the test's level>].verifies.
     uses: test.levels
+  mutabilityRespected:
+    description: >
+      For each change made by an agent: the artifact's type mutability must
+      allow the action (see mutability), the change must name the Desired
+      Outcome it targets, and it must pass every Guardrail test. Tests at
+      humanOwnedLevels may not be created or edited by agents.
+    uses: [mutability, types.<type>.mutability, test.humanOwnedLevels]
 
 # ---------------------------------------------------------
 # 8. Rule severity

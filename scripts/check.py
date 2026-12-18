@@ -29,3 +29,6 @@ ids=[r['id'] for r in d['traceability']]
 print("Duplicate rule ids:",[x for x in set(ids) if ids.count(x)>1], "| rules:",len(ids))
 print("Undefined checks:",[r['check'] for r in d['traceability'] if 'check' in r and r['check'] not in d.get('checks',{})])
 print("Rules missing kind:",[r['id'] for r in d['traceability'] if 'kind' not in r])
+levels=set(d.get('mutability',{}))
+print("Types with missing/unknown mutability:",[t for t,v in d['types'].items() if v.get('mutability') not in levels])
+print("Unknown humanOwnedLevels:",[l for l in d['test'].get('humanOwnedLevels',[]) if l not in d['test']['levels']])

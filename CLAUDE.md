@@ -14,14 +14,15 @@ metamodel.yaml          # single source of truth: layers, conventions, verbs, ty
 types/*.atd.yaml        # one Artifact Type Definition (ATD) per type
 scripts/check.py        # consistency checker: python3 -I scripts/check.py metamodel.yaml
 ```
-Status: metamodel v0.3.0. Only `types/capability.atd.yaml` is written so far; 26 ATDs remain.
+Status: metamodel v0.4.0. Only `types/capability.atd.yaml` is written so far; 28 ATDs remain.
 
 ## Core concepts
 - **Metamodel** = the set of ATDs + the rules connecting them (defines the language, not the content).
 - **ATD** = definition of one artifact type. YAML is the only source; human views are generated from it.
 - **Layers:** problem, solution, implementation, verification.
-- **27 types.** The ~20 test types from the original taxonomy are collapsed into one `Test` type with `level` (Outcome, Capability, Feature, Story, Unit, …) and `quality` (Performance, Security, Privacy, …).
-- Added beyond the original taxonomy: `PerformanceCriterion` (PC) and `FeatureCriterion` (FC).
+- **29 types.** The ~20 test types from the original taxonomy are collapsed into one `Test` type with `level` (Outcome, Capability, Feature, Story, Unit, …) and `quality` (Performance, Security, Privacy, …).
+- Added beyond the original taxonomy: `PerformanceCriterion` (PC), `FeatureCriterion` (FC), `EmotionalJob` (EJ) and `SocialJob` (SJ).
+- **Source paper:** *Self-Improving Agents Through Jobs-to-be-Done* (Singh, 2026). People own **what** the job is; agents own **how** it is done.
 
 ## Rules to follow
 1. **Each relationship is declared once, in the SOURCE type's ATD** (outgoing links only).
@@ -34,6 +35,13 @@ Status: metamodel v0.3.0. Only `types/capability.atd.yaml` is written so far; 26
 5. IDs use `{PREFIX}-{000}`. **All tests use `TST-`**, never CT-, FT- or ST-.
 6. Every ATD must contain all `atdStructure.required` sections: type, prefix, layer, owner, status, definition, isNot, patterns (name, statement), measuredBy, relationships, checklist, example.
 7. Run `scripts/check.py` after every metamodel change; it must report no issues.
+8. **Ownership:** every type has a `mutability` in the type index:
+   - `human`: agents change nothing.
+   - `humanApproval`: agents may edit details and propose add/remove; people approve.
+   - `agentPropose`: agents may propose new instances from evidence; never edit or delete (Desired Outcome).
+   - `agent`: agents may create, edit and retire.
+   Every agent change must name its target Desired Outcome and pass all Guardrail tests (TR-43).
+9. **Emotional and Social Jobs are hard constraints**, never weighted scores. Each constrains a Job or Job Step (TR-41) and is enforced by a Guardrail-level Test (TR-42). Outcome- and Guardrail-level tests are human-owned; agents never write or tune to them.
 
 ## Writing patterns
 | Type | Name | Statement / format |
@@ -80,9 +88,9 @@ Defined in `metamodel.yaml → views.card`. The style is formatted, with minimal
 - Clinical thresholds are placeholders; real values come from the care team.
 
 ## Open decisions (ask before choosing)
-- Emotional and social jobs: separate types, or fields on Job?
 - Version history for individual artifacts.
-- The `testLevelMatchesTarget` check (TR-38) is defined but not yet implemented in `check.py`.
+- The custom checks `testLevelMatchesTarget` (TR-38) and `mutabilityRespected` (TR-43) are defined but not yet implemented in `check.py`.
+- A change-record format for agent changes (target outcome, eval delta, guardrails, evidence), as in the source paper.
 
 ## Working style
 The user is an experienced architect (former Java developer). Keep answers short and formatted, with tables over prose.

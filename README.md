@@ -6,6 +6,34 @@ Helping people and AI agents trace work back to real needs.
 
 ---
 
+## Why Need2Node is necessary
+
+> *An agent that rewrites its own prompts, tools or workflow will drift unless something outside the agent defines "better."*
+> From *Self-Improving Agents Through Jobs-to-be-Done* (Singh, 2026)
+
+AI agents are starting to write requirements, code and tests, and increasingly to improve themselves. Every one of them optimises toward some objective. Usually that objective is a **proxy**: a task-success score, a thumbs-up rate or an LLM judge. An optimiser pointed at a proxy learns to satisfy the proxy, and the familiar failures follow:
+
+- **Metric gaming:** work looks done but the user's problem isn't solved.
+- **Scope creep:** steps get added that nobody asked for.
+- **Trust erosion:** the checks users relied on are quietly removed.
+- **Unexplained change:** behaviour improves on paper, and nobody can say which need it served.
+
+Jobs-to-be-Done is the right anchor: the job doesn't change when the prompt does, and desired outcomes are already measurable. But an anchor only works if it is written down precisely, connected to everything built on it, and protected from the agents being measured against it. **Need2Node provides that structure.**
+
+| What a JTBD-anchored agent needs | What Need2Node provides |
+|---|---|
+| A fixed definition of the performer, the job and its steps | Job Executor, Job and Job Step types, with rules that every job has a performer and steps |
+| Outcomes precise enough to become evals | The Desired Outcome pattern (direction + measure + object + context) and Performance Criteria with numeric targets |
+| Limits on what an agent may change about itself | Emotional and Social Jobs as hard pass/fail guardrails, enforced by Guardrail-level tests |
+| Every change tied to a named outcome | Traceability rules: every story and feature traces back to a desired outcome; every agent change must name its target outcome |
+| A clear split between **what** (people) and **how** (agents) | An ownership rule on every type: human-only, human-approval, agent-propose or agent-editable |
+| Evidence before promotion | One Test type at every level, with outcome and guardrail tests owned by people |
+| Explainable change | Every artifact carries its links, so anyone can see *why* it exists |
+
+> **Agents may change how the job is done. Only people may change what the job is.** Need2Node makes that boundary explicit and checkable.
+
+---
+
 ## What it is
 Need2Node is a **product development metamodel**: a precise, shared definition of every artifact a product team creates, from a customer's need to running code and the tests that prove it.
 
@@ -16,20 +44,6 @@ Every artifact type (Job, Capability, Feature, Story, Test and others) has one d
 - **Traceability.** Every story traces back to a real customer outcome, and every outcome forward to the work that serves it.
 - **Checkable.** The definitions are YAML, so tools and AI agents can validate artifacts, not just people.
 
-## Why it matters for AI-assisted development
-AI agents can now write stories, specs, code and tests quickly. Speed isn't the hard part any more. The hard part is making sure the work stays **correct, connected and tied to a real need**. Need2Node aims to help with that.
-
-| Challenge with AI agents | How Need2Node helps |
-|---|---|
-| Agents work best with clear, precise context | Every artifact type has one written definition, with patterns, required fields and examples an agent can follow |
-| Different agents (and people) use words differently | One shared vocabulary: a "Capability" or "Feature" means the same thing everywhere |
-| Generated work can drift from what users actually need | Traceability rules require each story to connect back to a desired outcome |
-| Plausible-sounding output can still be wrong or incomplete | Definitions are YAML, so a checker can flag missing links, broken chains and untested work |
-| Hand-offs between agents lose context | Artifacts carry their links, so the next agent (or person) can see why something exists |
-| Humans need to stay in control | Outcomes and capabilities are set and reviewed by people; agents help fill in the detail below them |
-
-In short: people decide **what matters and why**, and AI helps with **how**, inside a structure everyone can check.
-
 ## The chain
 ```
 Market → Job → Job Step → Desired Outcome → Capability → Solution
@@ -39,7 +53,7 @@ Market → Job → Job Step → Desired Outcome → Capability → Solution
 
 | Layer | Types |
 |---|---|
-| **Problem** | Market, Job, Job Executor, Job Step, Job Step Executor, Desired Outcome |
+| **Problem** | Market, Job, Job Executor, Job Step, Job Step Executor, Desired Outcome, Emotional Job, Social Job |
 | **Solution** | Capability, Performance Criterion, Feature Criterion, Solution, Product, Feature, NFR, Architecture |
 | **Implementation** | User, User Story, Technical Story, Acceptance Criterion, Scenario, System, Service, API, Data Store, Integration, Component, Code |
 | **Verification** | Test (with a *level* and a *quality*) |
@@ -67,6 +81,16 @@ The checker reports unknown types or verbs, uncovered types, duplicate IDs and p
 | **Story** | A temporary unit of work, closed when done. |
 | **Declare once** | Each relationship is written only in its source type; inverses are derived. |
 | **One Test type** | Every test is `TST-` with a level (Capability, Feature, Unit…) and a quality (Performance, Security…). |
+
+## Who may change what
+| Ownership | Agents may | Types |
+|---|---|---|
+| **Human** | Nothing | Market, Job, Job Executor, Job Step Executor, Emotional Job, Social Job |
+| **Human approval** | Edit details; propose additions or removals for people to approve | Job Step, Capability, Performance Criterion, Solution, Product, NFR, Architecture, User, System |
+| **Agent propose** | Propose new ones from evidence; never edit or delete | Desired Outcome |
+| **Agent** | Create, edit and retire, within rules and guardrails | Feature, Feature Criterion, Stories, Acceptance Criteria, Scenarios, Services, APIs, Data Stores, Integrations, Components, Code, Tests |
+
+Outcome-level and Guardrail-level tests are always owned by people.
 
 ## Writing patterns
 | Type | Pattern |
@@ -96,12 +120,12 @@ The checker reports unknown types or verbs, uncovered types, duplicate IDs and p
 ## Status
 | Item | State |
 |---|---|
-| Metamodel | v0.3.0 (27 types, 39 rules) |
-| Type definitions | 1 of 27 (Capability) |
-| Checker | Working; test-level check (TR-38) not yet implemented |
+| Metamodel | v0.4.0 (29 types, 42 rules, ownership on every type) |
+| Type definitions | 1 of 29 (Capability) |
+| Checker | Working; custom checks TR-38 (test level) and TR-43 (ownership) not yet implemented |
 
 ## Roadmap
-- Write the remaining 26 type definitions
-- Implement the TR-38 test-level check
+- Write the remaining 28 type definitions
+- Implement the TR-38 and TR-43 custom checks
 - Generate readable cards from the YAML
-- Decide how to model emotional and social jobs
+- Add a change-record format for agent changes (target outcome, eval delta, guardrails, evidence)
