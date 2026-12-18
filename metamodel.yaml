@@ -1,0 +1,551 @@
+# =========================================================
+# Need2Node: product development metamodel
+# Single source of truth for the design language.
+# Per-type detail lives in types/*.atd.yaml.
+# Rule: each relationship is declared once, in the SOURCE
+# type's ATD. Inverses are derived by tooling, never written.
+# =========================================================
+
+metamodel: Need2Node
+version: 0.3.0
+owner: Sarb
+status: Draft
+
+# ---------------------------------------------------------
+# 1. Layers
+# ---------------------------------------------------------
+layers:
+  - id: problem
+    description: Customer need, independent of any solution
+  - id: solution
+    description: What must be possible, and how the product delivers it
+  - id: implementation
+    description: Work items and technical building blocks
+  - id: verification
+    description: Evidence that each layer works
+
+# ---------------------------------------------------------
+# 2. Shared conventions (apply to every artifact)
+# ---------------------------------------------------------
+idFormat: "{prefix}-{number:3}"          # e.g. CAP-004
+
+statuses: [Draft, Validated, Active, Retired]
+
+statusTransitions:
+  Draft:     [Validated, Retired]
+  Validated: [Active, Draft, Retired]
+  Active:    [Retired]
+  Retired:   []
+
+ruleScope:
+  appliesToStatuses: [Validated, Active]   # Draft is allowed to be incomplete
+  ignoreStatuses: [Retired]
+  ignoreLinksToStatuses: [Retired]         # a link to a Retired artifact does not satisfy a rule
+
+commonFields:
+  required:
+    id:        {kind: string, patternRef: idFormat}
+    type:      {kind: string}
+    name:      {kind: string}
+    statement: {kind: string}
+    owner:     {kind: string}
+    status:    {kind: enum, valuesRef: statuses}
+  optional:
+    evidence:  {kind: list}
+    tags:      {kind: list}
+    notes:     {kind: text}
+
+# ---------------------------------------------------------
+# 3. Relationship verbs (vocabulary only)
+#    Which types may use each verb is declared in the ATDs.
+# ---------------------------------------------------------
+relationshipVerbs:
+  contains:      {inverse: containedIn,   meaning: "Market contains Job"}
+  targets:       {inverse: targetedBy,    meaning: "Market targets a Job Executor group"}
+  performs:      {inverse: performedBy,   meaning: "Executor performs Job or Job Step"}
+  decomposes:    {inverse: stepOf,        meaning: "Job decomposes into Job Steps"}
+  measures:      {inverse: measuredBy,    meaning: "Desired Outcome measures a Job Step"}
+  requires:      {inverse: requiredBy,    meaning: "Job Step requires a Capability"}
+  hasCriterion:  {inverse: criterionOf,   meaning: "Capability has Performance Criteria; Feature has Feature Criteria"}
+  tracesTo:      {inverse: tracedFrom,    meaning: "Performance Criterion traces to a Desired Outcome; Feature Criterion traces to a Performance Criterion"}
+  provides:      {inverse: providedBy,    meaning: "Solution provides a Capability"}
+  comprises:     {inverse: includedIn, meaning: "Solution comprises Products"}
+  hasFeature:    {inverse: featureOf,     meaning: "Product has Features"}
+  enables:       {inverse: enabledBy,     meaning: "Feature enables a Capability"}
+  constrains:    {inverse: constrainedBy, meaning: "NFR constrains a Product, Feature, System or Service"}
+  implements:    {inverse: implementedBy, meaning: "Story implements a Feature; Technical Story may implement an NFR"}
+  forUser:       {inverse: userOf,        meaning: "User Story is for a User"}
+  represents:    {inverse: representedBy, meaning: "User represents a Job Executor or Job Step Executor"}
+  hasAcceptance: {inverse: acceptanceOf,  meaning: "Story has Acceptance Criteria"}
+  hasScenario:   {inverse: scenarioOf,    meaning: "Acceptance Criterion has Scenarios"}
+  realizes:      {inverse: realizedBy,    meaning: "System/Service/Architecture/Code realizes a higher artifact"}
+  partOf:        {inverse: hasPart,       meaning: "Service is part of System; Component is part of Service"}
+  exposes:       {inverse: exposedBy,     meaning: "Service exposes an API"}
+  uses:          {inverse: usedBy,        meaning: "Service uses a Data Store"}
+  connects:      {inverse: connectedBy,   meaning: "Integration connects Systems"}
+  verifies:      {inverse: verifiedBy,    meaning: "Test verifies any artifact"}
+
+# ---------------------------------------------------------
+# 3b. Standard structure of every ATD file (types/*.atd.yaml)
+# ---------------------------------------------------------
+atdStructure:
+  required:
+    type:          {kind: string}
+    prefix:        {kind: string, mustMatch: types.<type>.prefix}
+    layer:         {kind: enum, valuesRef: layers, mustMatch: types.<type>.layer}
+    owner:         {kind: string, description: Role accountable for this type}
+    status:        {kind: enum, valuesRef: statuses}
+    definition:    {kind: text, description: One or two lines - what it is}
+    isNot:         {kind: list, of: type, description: Types it is often confused with}
+    patterns:
+      name:        {kind: template}
+      statement:   {kind: template}
+    measuredBy:    {kind: type, description: Criteria type that proves it is met}
+    relationships: {kind: map, description: Outgoing links only; keys must be relationshipVerbs}
+    checklist:     {kind: list, description: Quality checks a reviewer ticks}
+    example:       {kind: map, description: One complete real instance, incl. statement and criteria}
+  optional:
+    fields:        {kind: map, description: Fields beyond commonFields}
+    derived:       {kind: map, description: Incoming links shown for readers; keys must be inverses; never authoritative}
+
+# ---------------------------------------------------------
+# 3c. Views (how an ATD is rendered for people)
+# ---------------------------------------------------------
+views:
+  card:
+    description: Compact, formatted reference card generated from an ATD
+    sections:
+      - header:    [type, prefix, layer, owner]
+      - summary:   [definition]
+      - patterns:  [patterns.name, patterns.statement, measuredBy, isNot]
+      - links:     {upstream: derived, downstream: relationships}
+      - checklist: [checklist]
+      - example:   [example.id, example.name, example.statement,
+                    example.criteria, example.enabledBy, example.verifiedBy]
+    style: formatted, minimal prose, tables over paragraphs
+
+# Test IDs: every test uses the TST prefix; its kind is given by level,
+# e.g. TST-004 (level: Capability). Do not use CT-, FT-, ST- prefixes.
+
+# ---------------------------------------------------------
+# 4. Type index
+# ---------------------------------------------------------
+types:
+  # Problem layer
+  Market:               {prefix: MKT,  layer: problem,        file: types/market.atd.yaml}
+  Job:                  {prefix: JOB,  layer: problem,        file: types/job.atd.yaml}
+  JobExecutor:          {prefix: JEX,  layer: problem,        file: types/job-executor.atd.yaml}
+  JobStep:              {prefix: STEP, layer: problem,        file: types/job-step.atd.yaml}
+  JobStepExecutor:      {prefix: JSX,  layer: problem,        file: types/job-step-executor.atd.yaml}
+  DesiredOutcome:       {prefix: DO,   layer: problem,        file: types/desired-outcome.atd.yaml}
+
+  # Solution layer
+  Capability:           {prefix: CAP,  layer: solution,       file: types/capability.atd.yaml}
+  PerformanceCriterion: {prefix: PC,   layer: solution,       file: types/performance-criterion.atd.yaml}
+  FeatureCriterion:     {prefix: FC,   layer: solution,       file: types/feature-criterion.atd.yaml}
+  Solution:             {prefix: SOL,  layer: solution,       file: types/solution.atd.yaml}
+  Product:              {prefix: PROD, layer: solution,       file: types/product.atd.yaml}
+  Feature:              {prefix: FEAT, layer: solution,       file: types/feature.atd.yaml}
+  NFR:                  {prefix: NFR,  layer: solution,       file: types/nfr.atd.yaml}
+  Architecture:         {prefix: ARCH, layer: solution,       file: types/architecture.atd.yaml}
+
+  # Implementation layer
+  User:                 {prefix: USR,  layer: implementation, file: types/user.atd.yaml}
+  UserStory:            {prefix: US,   layer: implementation, file: types/user-story.atd.yaml}
+  TechnicalStory:       {prefix: TS,   layer: implementation, file: types/technical-story.atd.yaml}
+  AcceptanceCriterion:  {prefix: AC,   layer: implementation, file: types/acceptance-criterion.atd.yaml}
+  Scenario:             {prefix: SCN,  layer: implementation, file: types/scenario.atd.yaml}
+  System:               {prefix: SYS,  layer: implementation, file: types/system.atd.yaml}
+  Service:              {prefix: SVC,  layer: implementation, file: types/service.atd.yaml}
+  API:                  {prefix: API,  layer: implementation, file: types/api.atd.yaml}
+  DataStore:            {prefix: DS,   layer: implementation, file: types/data-store.atd.yaml}
+  Integration:          {prefix: INT,  layer: implementation, file: types/integration.atd.yaml}
+  Component:            {prefix: CMP,  layer: implementation, file: types/component.atd.yaml}
+  Code:                 {prefix: CODE, layer: implementation, file: types/code.atd.yaml}
+
+  # Verification layer
+  Test:                 {prefix: TST,  layer: verification,   file: types/test.atd.yaml}
+
+# ---------------------------------------------------------
+# 5. Test classification
+#    One Test type replaces the ~20 test types in the taxonomy.
+#    Each level says which artifact types it may verify.
+# ---------------------------------------------------------
+test:
+  levels:
+    Outcome:     {verifies: [DesiredOutcome]}
+    Capability:  {verifies: [Capability, PerformanceCriterion]}
+    Solution:    {verifies: [Solution]}
+    Product:     {verifies: [Product]}
+    Feature:     {verifies: [Feature, FeatureCriterion]}
+    Story:       {verifies: [UserStory, TechnicalStory, Scenario]}
+    Architecture: {verifies: [Architecture, NFR]}
+    System:      {verifies: [System]}
+    Integration: {verifies: [Integration, API]}
+    Component:   {verifies: [Service, Component, DataStore]}
+    Unit:        {verifies: [Code]}
+  qualities: [Functional, Performance, Security, Reliability, Availability,
+              Scalability, Accessibility, Usability, Privacy, Compliance, Recovery]
+
+# ---------------------------------------------------------
+# 6. Traceability rules (cross-type checks a validator runs)
+#    kind:
+#      local    - outgoing, one hop. Mirrors the source ATD's cardinality.
+#                 When the ATDs exist, the ATD is authoritative and the
+#                 rule moves there (avoids writing the same rule twice).
+#      incoming - one hop via a derived inverse; only the metamodel can own it
+#      path     - multi-hop chain
+#      check    - custom logic (section 7)
+# ---------------------------------------------------------
+traceability:
+  - id: TR-01
+    kind: path
+    description: No work without customer value
+    from: UserStory
+    path: [implements, enables, requiredBy, measuredBy]
+    to: DesiredOutcome
+    min: 1
+
+  - id: TR-02
+    kind: local
+    description: Each performance criterion has one clear reason
+    from: PerformanceCriterion
+    via: tracesTo
+    to: DesiredOutcome
+    min: 1
+    max: 1
+
+  # TR-03 moved to types/capability.atd.yaml (relationships.hasCriterion min: 1)
+
+  - id: TR-04
+    kind: incoming
+    description: Every capability is delivered by at least one feature
+    from: Capability
+    via: enabledBy
+    to: Feature
+    min: 1
+
+  - id: TR-05
+    kind: incoming
+    description: Every feature is built by at least one service
+    from: Feature
+    via: realizedBy
+    to: Service
+    min: 1
+
+  - id: TR-06
+    kind: incoming
+    description: Every NFR is addressed by an architecture decision
+    from: NFR
+    via: realizedBy
+    to: Architecture
+    min: 1
+
+  - id: TR-07
+    kind: local
+    description: Every story has testable acceptance criteria
+    from: [UserStory, TechnicalStory]
+    via: hasAcceptance
+    to: AcceptanceCriterion
+    min: 1
+
+  - id: TR-08
+    kind: incoming
+    description: Every solution and implementation artifact is verified
+    from: [Capability, PerformanceCriterion, FeatureCriterion, Solution, Product, Feature, NFR,
+           Architecture, UserStory, TechnicalStory, Scenario, System, Service,
+           API, DataStore, Integration, Component, Code]
+    via: verifiedBy
+    to: Test
+    min: 1
+
+  # ----- Problem layer -----
+  - id: TR-09
+    kind: incoming
+    description: Every job belongs to a market
+    from: Job
+    via: containedIn
+    to: Market
+    min: 1
+
+  - id: TR-10
+    kind: incoming
+    description: Every job has someone who performs it
+    from: Job
+    via: performedBy
+    to: JobExecutor
+    min: 1
+
+  - id: TR-11
+    kind: local
+    description: Every job is broken into steps
+    from: Job
+    via: decomposes
+    to: JobStep
+    min: 1
+
+  - id: TR-12
+    kind: incoming
+    description: Every job step has at least one desired outcome
+    from: JobStep
+    via: measuredBy
+    to: DesiredOutcome
+    min: 1
+
+  - id: TR-13
+    kind: incoming
+    description: Every desired outcome is addressed by a capability criterion (else it is an open gap)
+    from: DesiredOutcome
+    via: tracedFrom
+    to: PerformanceCriterion
+    min: 1
+    severity: warning
+
+  # ----- Solution layer -----
+  - id: TR-14
+    kind: incoming
+    description: Every capability is provided by a solution
+    from: Capability
+    via: providedBy
+    to: Solution
+    min: 1
+
+  - id: TR-15
+    kind: local
+    description: Every solution includes at least one product
+    from: Solution
+    via: comprises
+    to: Product
+    min: 1
+
+  - id: TR-16
+    kind: incoming
+    description: Every feature belongs to exactly one product
+    from: Feature
+    via: featureOf
+    to: Product
+    min: 1
+    max: 1
+
+  - id: TR-17
+    kind: incoming
+    description: Every product is realized by a system
+    from: Product
+    via: realizedBy
+    to: System
+    min: 1
+
+  # ----- Implementation layer -----
+  - id: TR-18
+    kind: local
+    description: Every user story names its user
+    from: UserStory
+    via: forUser
+    to: User
+    min: 1
+    max: 1
+
+  - id: TR-19
+    kind: local
+    description: Every acceptance criterion has a Given/When/Then scenario
+    from: AcceptanceCriterion
+    via: hasScenario
+    to: Scenario
+    min: 1
+
+  - id: TR-20
+    kind: local
+    description: Every service belongs to a system
+    from: Service
+    via: partOf
+    to: System
+    min: 1
+
+  - id: TR-21
+    kind: local
+    description: Every component belongs to a service
+    from: Component
+    via: partOf
+    to: Service
+    min: 1
+
+  - id: TR-22
+    kind: local
+    description: All code realizes a component
+    from: Code
+    via: realizes
+    to: Component
+    min: 1
+
+  - id: TR-23
+    kind: local
+    description: Every integration connects at least two systems (external systems are Systems with external=true)
+    from: Integration
+    via: connects
+    to: System
+    min: 2
+
+  - id: TR-24
+    kind: local
+    description: Every job step executor performs at least one job step
+    from: JobStepExecutor
+    via: performs
+    to: JobStep
+    min: 1
+
+  - id: TR-25
+    kind: local
+    description: Every NFR constrains something
+    from: NFR
+    via: constrains
+    to: [Product, Feature, System, Service]
+    min: 1
+
+  - id: TR-26
+    kind: incoming
+    description: Every API is exposed by a service
+    from: API
+    via: exposedBy
+    to: Service
+    min: 1
+
+  - id: TR-27
+    kind: incoming
+    description: Every data store is used by at least one service
+    from: DataStore
+    via: usedBy
+    to: Service
+    min: 1
+    severity: warning
+
+  - id: TR-28
+    kind: local
+    description: Every feature has its own share of the capability targets
+    from: Feature
+    via: hasCriterion
+    to: FeatureCriterion
+    min: 1
+
+  - id: TR-29
+    kind: local
+    description: Each feature criterion contributes to one capability criterion
+    from: FeatureCriterion
+    via: tracesTo
+    to: PerformanceCriterion
+    min: 1
+    max: 1
+
+  - id: TR-30
+    kind: local
+    description: Every technical story serves a feature or an NFR
+    from: TechnicalStory
+    via: implements
+    to: [Feature, NFR]
+    min: 1
+
+  - id: TR-31
+    kind: local
+    description: Every user maps to a real job performer
+    from: User
+    via: represents
+    to: [JobExecutor, JobStepExecutor]
+    min: 1
+    severity: warning
+
+  - id: TR-32
+    kind: incoming
+    description: Every acceptance criterion belongs to exactly one story
+    from: AcceptanceCriterion
+    via: acceptanceOf
+    to: [UserStory, TechnicalStory]
+    min: 1
+    max: 1
+
+  - id: TR-33
+    kind: incoming
+    description: Every scenario belongs to exactly one acceptance criterion
+    from: Scenario
+    via: scenarioOf
+    to: AcceptanceCriterion
+    min: 1
+    max: 1
+
+  - id: TR-34
+    kind: incoming
+    description: Every product belongs to a solution
+    from: Product
+    via: includedIn
+    to: Solution
+    min: 1
+
+  - id: TR-35
+    kind: local
+    description: Every service builds a feature (else it is shared platform; tag it)
+    from: Service
+    via: realizes
+    to: Feature
+    min: 1
+    severity: warning
+
+  - id: TR-36
+    kind: incoming
+    description: Outcomes prove value - every addressed outcome has an outcome test
+    from: DesiredOutcome
+    when: {via: tracedFrom, to: PerformanceCriterion, min: 1}   # only outcomes we have addressed
+    via: verifiedBy
+    to: Test
+    min: 1
+    severity: warning
+
+  - id: TR-37
+    kind: local
+    description: Every test verifies at least one artifact
+    from: Test
+    via: verifies
+    to: "*"
+    min: 1
+
+  - id: TR-38
+    kind: check
+    description: A test's level must match the type it verifies (see section 5)
+    from: Test
+    check: testLevelMatchesTarget
+
+  - id: TR-39
+    kind: local
+    description: Every market names the job executors it targets
+    from: Market
+    via: targets
+    to: JobExecutor
+    min: 1
+
+  - id: TR-40
+    kind: incoming
+    description: Scenarios drive story tests
+    from: Scenario
+    via: verifiedBy
+    to: Test
+    where: {testLevel: Story}
+    min: 1
+
+# Not verified by Test, by design:
+#   Market, Job, JobExecutor, JobStep, JobStepExecutor, User
+#     -> need/context artifacts; validated by research, not tests
+#   AcceptanceCriterion
+#     -> verified through its Scenarios (Story-level tests)
+
+# ---------------------------------------------------------
+# 7. Custom checks (logic a simple link-walker cannot express)
+# ---------------------------------------------------------
+checks:
+  testLevelMatchesTarget:
+    description: >
+      For each Test, every artifact it verifies must be one of the
+      types listed under test.levels[<the test's level>].verifies.
+    uses: test.levels
+
+# ---------------------------------------------------------
+# 8. Rule severity
+# ---------------------------------------------------------
+severityDefault: error        # rules fail validation unless marked otherwise
+severityLevels: [error, warning, info]

@@ -1,0 +1,8 @@
+# Ignore everything except the project files
+/*
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+!/metamodel.yaml
+!/types/
+!/scripts/

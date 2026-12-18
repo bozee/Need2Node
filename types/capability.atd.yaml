@@ -1,0 +1,60 @@
+# =========================================================
+# Artifact Type Definition: Capability
+# Part of: Need2Node metamodel v0.3.0 (metamodel.yaml)
+# =========================================================
+
+type: Capability
+prefix: CAP
+layer: solution
+owner: Solution Architect
+status: Draft
+
+definition: >
+  An ability the solution must have to fulfil a job step.
+  What, never how.
+
+isNot: [Feature, Product, System, UserStory]
+
+patterns:
+  name: "Ability to {verb} {object} {qualifier}"
+  statement: "In order to {job}, I need {ability}, so I can {outcome}"
+
+measuredBy: PerformanceCriterion
+
+# Fields in addition to metamodel.commonFields
+fields:
+  required:
+    performanceCriteria: {kind: list, of: PerformanceCriterion, min: 1}
+  optional:
+    maturityLevel: {kind: integer, min: 1, max: 5}
+
+# Declared here (outgoing). Authoritative for TR-03.
+relationships:
+  hasCriterion: {to: PerformanceCriterion, min: 1}
+
+# Derived by tooling from other ATDs - shown for readers, never declared here.
+derived:
+  requiredBy: {from: JobStep}
+  providedBy: {from: Solution, min: 1, rule: TR-14}
+  enabledBy:  {from: Feature,  min: 1, rule: TR-04}
+  verifiedBy: {from: Test, testLevel: Capability, min: 1, rule: TR-08}
+
+checklist:
+  - No technology named (swap test)
+  - Each criterion traces to one outcome
+  - At least 1 feature delivers it
+  - At least 1 test proves it
+
+example:
+  id: CAP-004
+  name: Ability to detect early warning signs of worsening
+  statement: >
+    In order to keep Dad out of the hospital, I need the ability
+    to detect early warning signs, so I can act before he gets worse.
+  performanceCriteria:
+    - {id: PC-01, target: "Breach flagged within 1 hr of reading",            tracesTo: DO-01}
+    - {id: PC-02, target: "At least 95% of days have a complete check-in",     tracesTo: DO-02}
+    - {id: PC-03, target: "Caregiver alerted within 5 min of breach",          tracesTo: DO-03}
+    - {id: PC-04, target: "30-day trend ready before every visit",             tracesTo: DO-04}
+  enabledBy: [FEAT-01, FEAT-02, FEAT-03, FEAT-04, FEAT-05, FEAT-06]
+  verifiedBy: [TST-004]
