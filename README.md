@@ -32,6 +32,26 @@ Jobs-to-be-Done is the right anchor: the job doesn't change when the prompt does
 
 > **Agents may change how the job is done. Only people may change what the job is.** Need2Node makes that boundary explicit and checkable.
 
+## How it fits with modern AI frameworks
+
+Today's AI tooling is very good at measuring, tracing and optimising agents. What it mostly assumes is that you already know what "good" looks like. Need2Node sits upstream of these tools and supplies that missing piece: an objective grounded in real customer needs, connected to everything built on it.
+
+**Evals.** Eval frameworks such as promptfoo, OpenAI Evals, Inspect and LLM-as-judge setups score agent output against a metric. In Need2Node, Desired Outcomes and Performance Criteria *are* the eval suite. Each eval traces back to a named user outcome, so a rising score means a real need is better served, not just that a convenient proxy went up. Outcome-level tests are owned by people and kept out of the agent's reach, which plays the role of a held-out test set.
+
+**Guardrails.** Guardrail libraries and policy checks block unsafe or unwanted behaviour. Need2Node grounds these limits in why users care: Emotional and Social Jobs, such as "I don't want to be blamed for a wrong decision", become hard pass/fail constraints that no improvement may weaken.
+
+**Optimisation and self-improvement.** Optimisers such as DSPy and reflection-based loops propose changes to prompts, tools and workflows. Need2Node defines what they are allowed to change. Agents may change *how* the job is done, but only people may change *what* the job is, and every proposed change must name the outcome it targets.
+
+**Agent workflows.** Graph-based agent frameworks organise work into nodes and steps. Need2Node's Job Steps map directly onto those nodes, which is where the name comes from: from **need** to **node**. Adding or removing a step changes what the agent is for, so it needs human approval.
+
+**Tracing and observability.** Tracing tools record what an agent did. Need2Node adds the next question, attribution: which job step and which outcome did a failure hurt? Failures that map to no outcome are a signal that the job map itself is incomplete.
+
+**Release gates.** Teams increasingly run evals in CI and roll out changes gradually. Need2Node supplies the promotion rule: promote a change only if its target outcome improves and no other outcome or guardrail regresses.
+
+**Context engineering and specs.** Files such as CLAUDE.md and AGENTS.md, and spec-first development tools, give agents written context. Need2Node's Artifact Type Definitions take this further: they are precise, machine-readable specs with patterns, required links and examples that an agent can follow and a checker can verify.
+
+In short, evals tell you whether a score went up. Need2Node tells you whether that score is worth moving.
+
 ---
 
 ## What it is
