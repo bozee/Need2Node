@@ -4,9 +4,9 @@
 
 ## Decision
 1. Need2Node stays in **one repository** while the metamodel is still changing.
-2. The Tool Insert Library **app code gets its own repository**.
-3. The app's **model files live in `examples/`** until that repository exists, then move there. There is only ever one copy.
-4. The core files stay where they are. The five parts map onto the layout in `docs/ARCHITECTURE.md`, section 13.
+2. This repository holds **Need2Node only**: the framework, its tooling and its documentation.
+3. Products built with Need2Node, such as the Tool Insert Library, keep **both their model files and their code in their own repository**.
+4. The core files stay where they are. The parts map onto the layout in `docs/ARCHITECTURE.md`, section 13.
 
 | Part | Where | Today |
 |---|---|---|
@@ -14,10 +14,10 @@
 | Operating system | `src/`, `cli/` | `scripts/check.py` only |
 | Interface (UI) | `web/` | Not started |
 | Interface with other tools | `mcp/`, `adapters/` | Not started |
-| Example | `examples/tool-insert-library/` | Modelled, all Draft |
+| Example | The product's own repository | Tool Insert Library repository not created yet |
 
 ## Why
-- A metamodel change often touches the checker, adapters, UI and example together. One repository makes that one commit.
+- A metamodel change often touches the checker, adapters and UI together. One repository makes that one commit.
 - A separate app repository tests Need2Node from the outside, as any other team would use it.
 
 ## Split later if

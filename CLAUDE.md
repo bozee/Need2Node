@@ -15,7 +15,6 @@ types/*.atd.yaml        # one Artifact Type Definition (ATD) per type
 scripts/check.py        # consistency checker: python3 -I scripts/check.py metamodel.yaml
 docs/ARCHITECTURE.md    # target architecture; read before adding tooling
 docs/decisions/         # architecture decision records
-examples/               # products modelled in Need2Node; same ownership rules apply
 ```
 Status: metamodel v0.4.0. Only `types/capability.atd.yaml` is written so far; 28 ATDs remain.
 

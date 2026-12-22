@@ -153,7 +153,7 @@ Outcome-level and Guardrail-level tests are always human-owned and kept out of t
 
 ## 6. Product content
 
-Each product keeps its own artifacts in its own repository, separate from the Need2Node core. The one exception is `examples/`, which holds a sample product until its own repository exists (see `docs/decisions/0001-repository-layout.md`).
+Each product keeps its own artifacts in its own repository, separate from the Need2Node core.
 
 **The light entry file.** A team starts with one `need.yaml`: the job, its performer, a few desired outcomes and the guardrails. It can be written in an afternoon, and it does for a product what a personal context file (such as a TELOS file) does for a person: one place an AI can read to understand what matters.
 
@@ -425,7 +425,6 @@ need2node/                        # this repository: core and tooling
   mcp/                            # MCP server
   web/                            # web app
   adapters/templates/             # one template per target
-  examples/                       # products modelled in Need2Node
   docs/ARCHITECTURE.md
   docs/decisions/                 # decision records
 
