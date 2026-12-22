@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/need2node-banner.png" alt="Need2Node: the blueprint for your AI code factory" width="100%">
+  <img src="assets/need2node-banner.png" alt="Need2Node: No need, no node, no code. The blueprint for your AI code factory." width="100%">
 </p>
 
 <p align="center">
