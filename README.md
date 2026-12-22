@@ -47,8 +47,8 @@ A home mechanic with a 3D printer wants every hand tool to have a fitted, labele
 </p>
 
 <p align="center">
-  <a href="https://github.com/sasingh0129/Need2Node/raw/main/models/icon-70446-gridfinity-bin.3mf"><img src="assets/buttons/download-3mf.svg" alt="Download 3MF" height="60"></a>
-  <a href="https://github.com/sasingh0129/Need2Node/raw/main/models/icon-70446-gridfinity-bin.stl"><img src="assets/buttons/download-stl.svg" alt="Download STL" height="60"></a>
+  <a href="https://github.com/bozee/Need2Node/raw/main/models/icon-70446-gridfinity-bin.3mf"><img src="assets/buttons/download-3mf.svg" alt="Download 3MF" height="60"></a>
+  <a href="https://github.com/bozee/Need2Node/raw/main/models/icon-70446-gridfinity-bin.stl"><img src="assets/buttons/download-stl.svg" alt="Download STL" height="60"></a>
   <a href="#print-it-on-a-bambu-lab-printer"><img src="assets/buttons/print-bambu.svg" alt="Print on a Bambu Lab printer" height="60"></a>
 </p>
 
