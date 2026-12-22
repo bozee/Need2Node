@@ -38,6 +38,30 @@ Jobs-to-be-Done is the right anchor: the job doesn't change when the prompt does
 
 > **Agents may change how the job is done. Only people may change what the job is.** Need2Node makes that boundary explicit and checkable.
 
+## Use case: from a messy drawer to a fitted bin
+
+A home mechanic with a 3D printer wants every hand tool to have a fitted, labeled place in a drawer. Need2Node turns that need into linked, checkable work for a product called the **Tool Insert Library and Bin Builder**. The first tool is an ICON 70446 flex ratchet in a Gridfinity bin.
+
+<p align="center">
+  <img src="assets/use-case-ratchet-bin.png" alt="Green, white and gray line drawing of an ICON 70446 flex ratchet seated in a 9 by 1 Gridfinity bin, with 3D, top, side and underside views, above a strip that runs from Need to Outcome to Capability to Result." width="100%">
+</p>
+
+Follow one thread from the need to the test that proves it was met:
+
+| Step in the chain | Artifact | What it says |
+|---|---|---|
+| **Job** | JOB-001 | Organize hand tools into fitted, labeled drawer bins |
+| **Job Step** | STEP-004 | Specify how the tool seats in its cavity |
+| **Desired Outcome** | DO-007 | Minimize the likelihood that a tool sits too high or too low in its cavity |
+| **Capability** | CAP-004 | Ability to set cavity depth by tool region |
+| **Performance Criterion** | PC-007 | Each region's floor is within ±0.2 mm of the entered depth |
+| **Feature** | FEAT-005 | Mark the head, neck, shaft and grip, and place the drive recess |
+| **Outcome test** | TST-004 | Print a bin, then record seating height and drive-post clearance |
+
+**Why it matters:** an AI agent could easily generate *a* bin. This thread tells it what a *good* bin is, and why the ratchet is split into regions with their own depths. The guardrail "never export a bin layout that has an unresolved validation error" (EJ-001) is a hard limit the agent can't trade away for speed.
+
+*This use case is a draft. The numeric targets are proposals, and the picture is an illustration, not a print-ready model.*
+
 ## How it fits with modern AI frameworks
 
 Today's AI tooling is very good at measuring, tracing and optimising agents. What it mostly assumes is that you already know what "good" looks like. Need2Node sits upstream of these tools and supplies that missing piece: an objective grounded in real customer needs, connected to everything built on it.
@@ -92,7 +116,7 @@ scripts/check.py        # consistency checker
 CLAUDE.md               # context for AI coding agents
 docs/ARCHITECTURE.md    # target architecture: model-agnostic core, MCP server, generated adapters, profiles
 docs/BRAND.md           # colours, logo and type
-assets/                 # logo, banner and divider (SVG, PNG)
+assets/                 # logo, banner, divider and use-case image (SVG, PNG)
 ```
 
 ## Quick start
@@ -131,7 +155,9 @@ Outcome-level and Guardrail-level tests are always owned by people.
 | Acceptance Criterion | Given / When / Then |
 | Desired Outcome | Minimize/Increase + metric + object + context |
 
-## Example
+## Another example: heart-failure home monitoring
+This is a separate product, so its IDs are not the ones in the use case above.
+
 **CAP-004** · *Ability to detect early warning signs of worsening*
 > In order to keep Dad out of the hospital, I need the ability to detect early warning signs, so I can act before he gets worse.
 
