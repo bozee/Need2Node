@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/metamodel-v0.4.0-00C843?style=flat-square&labelColor=15181B&color=00C843" alt="Metamodel v0.4.0">
-  <img src="https://img.shields.io/badge/types-29-00C843?style=flat-square&labelColor=15181B&color=00C843" alt="29 types">
-  <img src="https://img.shields.io/badge/rules-42-00C843?style=flat-square&labelColor=15181B&color=00C843" alt="42 rules">
+  <img src="https://img.shields.io/badge/metamodel-v0.4.0-66FF10?style=flat-square&labelColor=15181B&color=66FF10" alt="Metamodel v0.4.0">
+  <img src="https://img.shields.io/badge/types-29-66FF10?style=flat-square&labelColor=15181B&color=66FF10" alt="29 types">
+  <img src="https://img.shields.io/badge/rules-42-66FF10?style=flat-square&labelColor=15181B&color=66FF10" alt="42 rules">
   <img src="https://img.shields.io/badge/status-draft-26282B?style=flat-square&labelColor=15181B" alt="Status: draft">
-  <img src="https://img.shields.io/badge/model-agnostic-yes-00C843?style=flat-square&labelColor=15181B&color=00C843" alt="Model-agnostic">
+  <img src="https://img.shields.io/badge/model-agnostic-yes-66FF10?style=flat-square&labelColor=15181B&color=66FF10" alt="Model-agnostic">
 </p>
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>

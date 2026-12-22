@@ -1,6 +1,6 @@
 # Need2Node (product development metamodel)
 
-*A shared language for product teams and their AI helpers.*
+*Grounding AI product development in what matters most.*
 
 ## What this project is
 A design language for building products from Jobs-to-be-Done through to code and tests.

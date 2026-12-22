@@ -1,5 +1,7 @@
 # Need2Node Brand
 
+**Tagline:** Grounding AI product development in what matters most
+
 <p><img src="../assets/logo.svg" alt="Need2Node logo" width="96"></p>
 
 ## The mark
@@ -8,7 +10,7 @@ Two interlocking slanted links: a green one (`#66FF10`) hooked into a white one,
 ## Colours
 | Role | Hex |
 |---|---|
-| Accent green | `#00C843` |
+| Accent green | `#66FF10` |
 | Outer background | `#0D0F11` |
 | Panel | `#15181B` |
 | Header band | `#26282B` |
@@ -16,7 +18,7 @@ Two interlocking slanted links: a green one (`#66FF10`) hooked into a white one,
 | Text | `#FFFFFF` |
 | Secondary text | `#8C9196` |
 
-Use green in large flat blocks, never as a gradient. One accent colour only.
+Green is the only accent colour. On screens, use it in flat blocks. In banners and product art, use thin green, white and gray lines on black with a soft glow.
 
 ## Type
 **Outfit** (free, Google Fonts): 800 for headlines, 600 for subheads, 400 for body. The SVGs in `assets/` embed a small subset of Outfit so they render the same everywhere.
@@ -29,7 +31,8 @@ A dark content panel sitting over flat green blocks that stick out at the edges,
 |---|---|
 | `assets/logo.svg` | Square mark, for avatars and icons |
 | `assets/need2node-banner.png` | README header |
-| `assets/banner.svg` | Previous README and social header |
+| `assets/screen-*.png` | Screenshots of the model viewer |
+| `assets/banner.svg` | Previous header with the old logo; don't use for new work |
 | `assets/divider.svg` | Section divider |
 
 The visual style takes inspiration from bold gaming-hardware pages; it uses no third-party names, logos or artwork.
