@@ -28,7 +28,8 @@ A dark content panel sitting over flat green blocks that stick out at the edges,
 | File | Use |
 |---|---|
 | `assets/logo.svg` | Square mark, for avatars and icons |
-| `assets/banner.svg` | README and social header |
+| `assets/need2node-banner.png` | README header |
+| `assets/banner.svg` | Previous README and social header |
 | `assets/divider.svg` | Section divider |
 
 The visual style takes inspiration from bold gaming-hardware pages; it uses no third-party names, logos or artwork.

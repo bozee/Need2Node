@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Need2Node: a shared language for product teams and their AI helpers. Helping people and AI agents trace work back to real needs." width="100%">
+  <img src="assets/need2node-banner.png" alt="Need2Node: a shared language for product teams and their AI helpers" width="100%">
 </p>
 
 <p align="center">
@@ -92,7 +92,7 @@ scripts/check.py        # consistency checker
 CLAUDE.md               # context for AI coding agents
 docs/ARCHITECTURE.md    # target architecture: model-agnostic core, MCP server, generated adapters, profiles
 docs/BRAND.md           # colours, logo and type
-assets/                 # logo, banner and divider (SVG)
+assets/                 # logo, banner and divider (SVG, PNG)
 ```
 
 ## Quick start
