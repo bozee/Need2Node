@@ -86,7 +86,7 @@ The bin is split because a full 9 × 1 bin is about 378 mm long, and most Bambu 
 
 ## See the whole model as a mind map
 
-The tool drawer use case is modelled in full: **281 linked artifacts across all 29 types**, from one job down to planned code and tests. A viewer page is generated from the YAML, so you can start at any need and follow it down.
+The tool drawer use case is [modelled in full](examples/tool-insert-library/): **281 linked artifacts across all 29 types**, from one job down to planned code and tests. A viewer page is generated from the YAML, so you can start at any need and follow it down.
 
 <p align="center">
   <img src="assets/screen-mind-map.png" alt="Need2Node mind map. Job step STEP-004 branches to its desired outcomes and to capability CAP-004, then to feature FEAT-005, which links to its criterion, user story and service. A card on the right shows the details of FEAT-005." width="100%">
@@ -154,8 +154,10 @@ metamodel.yaml          # layers, conventions, relationship verbs, type index, t
 types/*.atd.yaml        # one Artifact Type Definition (ATD) per type
 scripts/check.py        # consistency checker
 CLAUDE.md               # context for AI coding agents
+examples/               # products modelled in Need2Node (Tool Insert Library)
 models/                 # printable files for the use case (3MF, STL)
 docs/ARCHITECTURE.md    # target architecture: model-agnostic core, MCP server, generated adapters, profiles
+docs/decisions/         # architecture decision records
 docs/BRAND.md           # colours, logo and type
 assets/                 # logo, banner, divider, buttons, screenshots and use-case image (SVG, PNG)
 ```

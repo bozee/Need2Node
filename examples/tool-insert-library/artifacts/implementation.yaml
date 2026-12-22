@@ -1,0 +1,453 @@
+# =========================================================
+# Need2Node product content — IMPLEMENTATION layer
+# Product: Tool Insert Library and Bin Builder
+# Systems, services, components and code are the TARGET design.
+# Reconcile with the existing catalog, measurement UI and 3MF
+# generator after TS-001 (code inspection) — technology is open.
+# Scenario numbers marked "example" are illustrative test data.
+# =========================================================
+need2node: 0.4.0
+layer: implementation
+
+artifacts:
+
+  # ---------------- Users ----------------
+  - {id: USR-001, type: User, name: Drawer organizer, owner: Sarb, status: Draft,
+     statement: "Starts from the catalog, reuses inserts, lays out, checks and exports bins",
+     links: {represents: [JEX-001, JSX-001]}}
+  - {id: USR-002, type: User, name: Tool measurer, owner: Sarb, status: Draft,
+     statement: "Captures outlines, marks regions and enters heights and depths",
+     links: {represents: [JSX-002]}}
+  - {id: USR-003, type: User, name: Series curator, owner: Sarb, status: Draft,
+     statement: "Maintains region patterns and series recipes and records fit-test evidence",
+     links: {represents: [JSX-003]}}
+
+  # ---------------- User Stories ----------------
+  # Pattern: In order to [goal], I need [action], so I can [benefit]
+  - id: US-001
+    type: UserStory
+    name: Open a catalog tool in the insert library
+    statement: In order to start an insert from my catalog, I need to open the insert workflow from a catalog entry, so I can skip retyping brand, model and SKU.
+    owner: Claude Code
+    status: Draft
+    fields: {milestone: 1}
+    links: {implements: [FEAT-001], forUser: [USR-001], hasAcceptance: [AC-001]}
+
+  - id: US-002
+    type: UserStory
+    name: Look up an insert by brand and SKU
+    statement: In order to avoid measuring twice, I need to see any saved insert when I enter brand and SKU, so I can revise or reuse it.
+    owner: Claude Code
+    status: Draft
+    fields: {milestone: 1}
+    links: {implements: [FEAT-002], forUser: [USR-001], hasAcceptance: [AC-002]}
+
+  - id: US-003
+    type: UserStory
+    name: Import a ToolTrace profile
+    statement: In order to reuse traces I already have, I need to import a ToolTrace 3MF and pick the puck, so I can get a true-scale outline fast.
+    owner: Claude Code
+    status: Draft
+    fields: {milestone: 1}
+    links: {implements: [FEAT-003], forUser: [USR-002], hasAcceptance: [AC-003]}
+
+  - id: US-004
+    type: UserStory
+    name: Capture an outline from a Letter-paper photo
+    statement: In order to capture a tool with just a phone, I need to correct the paper corners and trace and check a known length, so I can trust the scale.
+    owner: Claude Code
+    status: Draft
+    fields: {milestone: 1}
+    links: {implements: [FEAT-004], forUser: [USR-002], hasAcceptance: [AC-004, AC-005]}
+
+  - id: US-005
+    type: UserStory
+    name: Mark tool regions and the drive recess
+    statement: In order to give each part its own depth, I need to mark head, neck, shaft and grip and place the drive recess in the head, so I can shape a stepped cavity.
+    owner: Claude Code
+    status: Draft
+    fields: {milestone: 1}
+    links: {implements: [FEAT-005], forUser: [USR-002], hasAcceptance: [AC-006]}
+
+  - id: US-006
+    type: UserStory
+    name: Enter heights and depths and preview the steps
+    statement: In order to seat the tool properly, I need to enter heights and five pocket depths and preview them, so I can catch mistakes before generating.
+    owner: Claude Code
+    status: Draft
+    fields: {milestone: 1}
+    links: {implements: [FEAT-006], forUser: [USR-002], hasAcceptance: [AC-007]}
+
+  - id: US-007
+    type: UserStory
+    name: Generate and save the cavity
+    statement: In order to reuse a tool in many bins, I need to generate its cavity mesh and save it as an insert revision, so I can place it anywhere later.
+    owner: Claude Code
+    status: Draft
+    fields: {milestone: 1}
+    links: {implements: [FEAT-007], forUser: [USR-002], hasAcceptance: [AC-008]}
+
+  - id: US-008
+    type: UserStory
+    name: Record a pattern and its validation status
+    statement: In order to know which fits are real, I need to record which SKUs a pattern was measured or fit-tested on, so I can tell candidates from confirmed fits.
+    owner: Claude Code
+    status: Draft
+    fields: {milestone: 3}
+    links: {implements: [FEAT-008], forUser: [USR-003], hasAcceptance: [AC-009]}
+
+  - id: US-009
+    type: UserStory
+    name: Run a series recipe
+    statement: In order to do a whole product series, I need to run a recipe over a SKU list, so I can get one insert per complete SKU and a list of what's missing.
+    owner: Claude Code
+    status: Draft
+    fields: {milestone: 3}
+    links: {implements: [FEAT-009], forUser: [USR-003], hasAcceptance: [AC-010]}
+
+  - id: US-010
+    type: UserStory
+    name: Lay out a titled bin with labels
+    statement: In order to match my drawer, I need to place saved inserts in a bin with a title and a label for each, so I can see where each tool goes.
+    owner: Claude Code
+    status: Draft
+    fields: {milestone: 2}
+    links: {implements: [FEAT-010], forUser: [USR-001], hasAcceptance: [AC-011]}
+
+  - id: US-011
+    type: UserStory
+    name: See layout problems before export
+    statement: In order to avoid a failed print, I need layout problems flagged before export, so I can fix them first.
+    owner: Claude Code
+    status: Draft
+    fields: {milestone: 2}
+    links: {implements: [FEAT-011], forUser: [USR-001], hasAcceptance: [AC-012]}
+
+  - id: US-012
+    type: UserStory
+    name: Export a printable 3MF
+    statement: In order to print the bin, I need to export a 3MF in my chosen style, so I can slice it straight away.
+    owner: Claude Code
+    status: Draft
+    fields: {milestone: 2}
+    links: {implements: [FEAT-012], forUser: [USR-001], hasAcceptance: [AC-013]}
+
+  - id: US-013
+    type: UserStory
+    name: Reopen a saved bin project
+    statement: In order to reprint or change a bin later, I need to reopen the project exactly as saved, so I can avoid redoing the layout.
+    owner: Claude Code
+    status: Draft
+    fields: {milestone: 2}
+    links: {implements: [FEAT-013], forUser: [USR-001], hasAcceptance: [AC-014]}
+
+  # ---------------- Technical Stories ----------------
+  - id: TS-001
+    type: TechnicalStory
+    name: Inspect the existing catalog, measurement UI and 3MF generator
+    statement: In order to reuse what works, I need an inventory of the current catalog, measurement interface and 3MF generator, so I can choose the integration point and reuse plan.
+    owner: Claude Code
+    status: Draft
+    fields: {milestone: 1, order: first}
+    evidence: ["Brief — Handoff: inspect before choosing how to implement"]
+    links: {implements: [NFR-005], hasAcceptance: [AC-015]}
+
+  - id: TS-002
+    type: TechnicalStory
+    name: Build the append-only revision store
+    statement: In order to keep saved work safe, I need inserts and bins stored as immutable revisions, so I can revise without breaking existing bins.
+    owner: Claude Code
+    status: Draft
+    fields: {milestone: 1}
+    links: {implements: [NFR-002], hasAcceptance: [AC-016]}
+
+  - id: TS-003
+    type: TechnicalStory
+    name: Add a mesh validity check to the build
+    statement: In order to export only printable geometry, I need every generated mesh checked for closed, manifold geometry, so I can stop bad meshes early.
+    owner: Claude Code
+    status: Draft
+    fields: {milestone: 1}
+    links: {implements: [NFR-001], hasAcceptance: [AC-017]}
+
+  - id: TS-004
+    type: TechnicalStory
+    name: Compare the 70446 insert with the reference geometry
+    statement: In order to prove scale and depths, I need the new ICON 70446 insert compared with the earlier 70446 geometry, so I can record any discrepancies.
+    owner: Claude Code
+    status: Draft
+    fields: {milestone: 1}
+    evidence: ["Brief — Milestone 1: use the earlier 70446 geometry as a comparison reference"]
+    links: {implements: [FEAT-007], hasAcceptance: [AC-018]}
+
+  # ---------------- Acceptance Criteria ----------------
+  - {id: AC-001, type: AcceptanceCriterion, name: Catalog opens workflow prefilled, owner: Claude Code, status: Draft,
+     statement: "Given a catalog entry, When I choose Make insert, Then the insert workflow opens with brand, model and SKU prefilled and shows the saved insert if one exists",
+     links: {hasScenario: [SCN-001]}}
+  - {id: AC-002, type: AcceptanceCriterion, name: Manual entry finds saved insert, owner: Claude Code, status: Draft,
+     statement: "Given a brand and SKU typed by hand, When a saved insert exists for that pair, Then it is shown with the choice to revise it or use it as is",
+     links: {hasScenario: [SCN-002]}}
+  - {id: AC-003, type: AcceptanceCriterion, name: ToolTrace import keeps scale, owner: Claude Code, status: Draft,
+     statement: "Given a ToolTrace 3MF, When I import it, Then the puck previews at its stored scale with equal horizontal and vertical scale, and I pick a mesh when there is more than one",
+     links: {hasScenario: [SCN-003]}}
+  - {id: AC-004, type: AcceptanceCriterion, name: Paper corners correctable, owner: Claude Code, status: Draft,
+     statement: "Given a photo of a tool on US Letter paper, When I import it, Then the four corners are found, I can move them and edit the trace, and the outline is scaled to 8.5 × 11 in",
+     links: {hasScenario: [SCN-004]}}
+  - {id: AC-005, type: AcceptanceCriterion, name: Known length verified before save, owner: Claude Code, status: Draft,
+     statement: "Given a corrected photo outline, When I enter a known tool length, Then the outline length and error are shown and I cannot save until I accept or rescale",
+     links: {hasScenario: [SCN-005]}}
+  - {id: AC-006, type: AcceptanceCriterion, name: Regions marked and recess confined, owner: Claude Code, status: Draft,
+     statement: "Given an accepted outline, When I mark region boundaries and place the drive recess, Then each region shows on the outline and a recess outside the head is rejected",
+     links: {hasScenario: [SCN-006]}}
+  - {id: AC-007, type: AcceptanceCriterion, name: Stepped depths previewed, owner: Claude Code, status: Draft,
+     statement: "Given heights and five pocket depths entered separately, When I preview, Then top view and cross-section show each depth and the recess depth below the head seat",
+     links: {hasScenario: [SCN-007]}}
+  - {id: AC-008, type: AcceptanceCriterion, name: Mesh reflects five depths, owner: Claude Code, status: Draft,
+     statement: "Given five depths and a minimum floor, When I generate the cavity, Then mesh floors match each depth, the recess is deeper than the head seat, and the bin keeps material under the deepest point",
+     links: {hasScenario: [SCN-008]}}
+  - {id: AC-009, type: AcceptanceCriterion, name: Candidate vs confirmed kept, owner: Claude Code, status: Draft,
+     statement: "Given a component pattern, When a SKU is linked to it, Then it is marked measured or fit-tested only with recorded evidence, and otherwise stays candidate",
+     links: {hasScenario: [SCN-009]}}
+  - {id: AC-010, type: AcceptanceCriterion, name: Per-SKU batch results, owner: Claude Code, status: Draft,
+     statement: "Given a recipe and SKU list, When I run the batch, Then each SKU shows its patterns, overrides, missing measurements and validation status, and complete SKUs proceed",
+     links: {hasScenario: [SCN-010]}}
+  - {id: AC-011, type: AcceptanceCriterion, name: Bin title and distinct labels, owner: Claude Code, status: Draft,
+     statement: "Given saved inserts, When I build a bin, Then I can set size and title, place and rotate inserts, and give each placement its own label",
+     links: {hasScenario: [SCN-011]}}
+  - {id: AC-012, type: AcceptanceCriterion, name: Invalid layouts blocked, owner: Claude Code, status: Draft,
+     statement: "Given a layout, When any check fails (overlap, edge clearance, floor thickness, label placement, build area), Then the problem is shown on the layout and export is blocked",
+     links: {hasScenario: [SCN-012]}}
+  - {id: AC-013, type: AcceptanceCriterion, name: Valid layout exports 3MF, owner: Claude Code, status: Draft,
+     statement: "Given a valid layout, When I export, Then I get one printable 3MF in the selected style preset",
+     links: {hasScenario: [SCN-013]}}
+  - {id: AC-014, type: AcceptanceCriterion, name: Project restores fully, owner: Claude Code, status: Draft,
+     statement: "Given a saved bin project, When I reopen it, Then source profile, measurements, insert revisions, placements and labels are restored",
+     links: {hasScenario: [SCN-014]}}
+  - {id: AC-015, type: AcceptanceCriterion, name: Existing parts classified, owner: Claude Code, status: Draft,
+     statement: "Given the current catalog, measurement interface and 3MF generator, When they are inspected, Then each is recorded as reuse, adapt or replace, with the catalog link point and options",
+     links: {hasScenario: [SCN-015]}}
+  - {id: AC-016, type: AcceptanceCriterion, name: Revisions immutable, owner: Claude Code, status: Draft,
+     statement: "Given a saved insert revision, When it is revised, Then a new revision is written and the old one is unchanged",
+     links: {hasScenario: [SCN-016]}}
+  - {id: AC-017, type: AcceptanceCriterion, name: Bad meshes fail the build, owner: Claude Code, status: Draft,
+     statement: "Given any generated or exported mesh, When the build runs, Then open or non-manifold meshes fail it",
+     links: {hasScenario: [SCN-017]}}
+  - {id: AC-018, type: AcceptanceCriterion, name: Reference discrepancies recorded, owner: Claude Code, status: Draft,
+     statement: "Given the earlier 70446 geometry, When the new 70446 insert is generated, Then outline and depth differences are reported and any over 0.5 mm listed",
+     links: {hasScenario: [SCN-018]}}
+
+  # ---------------- Scenarios (Given / When / Then, concrete) ----------------
+  - {id: SCN-001, type: Scenario, name: Open ICON 70446 from the catalog, owner: Claude Code, status: Draft,
+     statement: "Catalog SKU opens prefilled and shows its saved insert",
+     fields: {given: "The catalog entry for ICON SKU 70446 and a saved insert rev 1",
+              when: "I click Make insert",
+              then: "The workspace opens with brand, model and SKU filled in and shows rev 1 with a Revise option"}}
+  - {id: SCN-002, type: Scenario, name: Type a known SKU, owner: Claude Code, status: Draft,
+     statement: "Manual entry finds the saved insert",
+     fields: {given: "A saved insert for ICON 70446",
+              when: "I type brand ICON and SKU 70446",
+              then: "The saved insert appears with Revise and Use as is"}}
+  - {id: SCN-003, type: Scenario, name: Two-mesh ToolTrace file, owner: Claude Code, status: Draft,
+     statement: "Puck chosen and previewed at stored scale",
+     fields: {given: "A ToolTrace 3MF with two meshes",
+              when: "I import it",
+              then: "I am asked to pick the puck, and its previewed length equals its length in the 3MF"}}
+  - {id: SCN-004, type: Scenario, name: Fix a misplaced paper corner, owner: Claude Code, status: Draft,
+     statement: "Corrected corners give true paper size",
+     fields: {given: "A photo where one detected corner is off the paper",
+              when: "I drag it to the true corner",
+              then: "The corrected paper measures 215.9 × 279.4 mm"}}
+  - {id: SCN-005, type: Scenario, name: Check a known length, owner: Claude Code, status: Draft,
+     statement: "Length error shown before save (example values)",
+     fields: {given: "A ratchet I measured at 254.0 mm long",
+              when: "The photo outline measures 255.0 mm",
+              then: "The app shows +0.39% error and asks me to accept or rescale before saving"}}
+  - {id: SCN-006, type: Scenario, name: Recess placed on the neck, owner: Claude Code, status: Draft,
+     statement: "Recess outside the head is rejected",
+     fields: {given: "Head, neck, shaft and grip marked on the outline",
+              when: "I place the drive recess on the neck",
+              then: "The app rejects it and says it must be inside the head region"}}
+  - {id: SCN-007, type: Scenario, name: 16 mm seat, 29 mm recess, owner: Claude Code, status: Draft,
+     statement: "Extra recess depth shown",
+     evidence: ["Brief — Ratchet Measurement Requirements example"],
+     fields: {given: "Head seat 16 mm and drive recess 29 mm from the bin face",
+              when: "I open the cross-section preview",
+              then: "It shows 13 mm of additional depth below the head seat"}}
+  - {id: SCN-008, type: Scenario, name: Generate a five-depth cavity, owner: Claude Code, status: Draft,
+     statement: "Mesh floors match depths and floor is kept (example values)",
+     fields: {given: "Depths head 16, neck 14, shaft 12, grip 10, drive 29 mm and a 2 mm minimum floor",
+              when: "I generate the cavity",
+              then: "Mesh floors measure 16/14/12/10/29 mm ±0.2 mm and the minimum bin height shown is 31 mm"}}
+  - {id: SCN-009, type: Scenario, name: Pattern proposed for a new SKU, owner: Claude Code, status: Draft,
+     statement: "Shared drive size alone stays a candidate",
+     fields: {given: "A 3/8-inch comfort grip pattern fit-tested only on 70446",
+              when: "A batch proposes it for another 3/8-inch SKU",
+              then: "That SKU shows the grip as candidate, not confirmed"}}
+  - {id: SCN-010, type: Scenario, name: Batch with one incomplete SKU, owner: Claude Code, status: Draft,
+     statement: "Complete SKUs proceed, incomplete flagged",
+     fields: {given: "Three ICON G2 SKUs, one missing shaft length",
+              when: "I run the batch",
+              then: "Two inserts are saved and the third is flagged 'missing: shaft length'"}}
+  - {id: SCN-011, type: Scenario, name: ICON G2 RATCHETS bin, owner: Claude Code, status: Draft,
+     statement: "One title, two distinct labels",
+     evidence: ["Brief — Workflow 3 step 3"],
+     fields: {given: "Saved inserts for a 3/8-inch 14-inch and a 1/4-inch 9-inch ratchet",
+              when: "I place both, title the bin ICON G2 RATCHETS and label them ⅜″ · 14″ and ¼″ · 9″",
+              then: "The project shows one title and two distinct labels"}}
+  - {id: SCN-012, type: Scenario, name: Overlapping cavities, owner: Claude Code, status: Draft,
+     statement: "Overlap blocks export",
+     fields: {given: "Two cavities overlapping by 3 mm",
+              when: "I click Export",
+              then: "Export is blocked and the overlap is highlighted"}}
+  - {id: SCN-013, type: Scenario, name: Export for the P1S, owner: Claude Code, status: Draft,
+     statement: "3MF opens as one object in the slicer",
+     fields: {given: "A valid two-insert bin, style ICON V9, printer profile Bambu Lab P1S (256 × 256 mm bed)",
+              when: "I export and open the file in Bambu Studio",
+              then: "It loads as one object at the bin's dimensions with the title and labels"}}
+  - {id: SCN-014, type: Scenario, name: Reopen after an insert is revised, owner: Claude Code, status: Draft,
+     statement: "Pinned revision kept",
+     fields: {given: "A bin using ICON 70446 rev 1, and that insert later revised to rev 2",
+              when: "I reopen the bin",
+              then: "It still uses rev 1 and offers to update to rev 2"}}
+  - {id: SCN-015, type: Scenario, name: Assess the existing 3MF generator, owner: Claude Code, status: Draft,
+     statement: "Generator reuse decision recorded",
+     fields: {given: "The existing generator that makes ICON V9 bins",
+              when: "It is inspected",
+              then: "The record says whether it can subtract arbitrary insert meshes and lists the gaps"}}
+  - {id: SCN-016, type: Scenario, name: Revise an insert, owner: Claude Code, status: Draft,
+     statement: "Old revision untouched",
+     fields: {given: "Insert rev 1 with content hash H1",
+              when: "I change the grip depth and save",
+              then: "Rev 2 is created and rev 1 still hashes to H1"}}
+  - {id: SCN-017, type: Scenario, name: Mesh with a hole, owner: Claude Code, status: Draft,
+     statement: "Open mesh fails the check",
+     fields: {given: "A cavity mesh with an open edge",
+              when: "The validity check runs",
+              then: "It fails and names the insert"}}
+  - {id: SCN-018, type: Scenario, name: Compare 70446 geometries, owner: Claude Code, status: Draft,
+     statement: "Deviation report produced",
+     fields: {given: "The earlier 70446 reference geometry and the new 70446 insert",
+              when: "They are compared",
+              then: "The report lists the maximum outline deviation and each region's depth difference"}}
+
+  # ---------------- Systems ----------------
+  - {id: SYS-001, type: System, name: Insert Library and Bin Builder app, owner: Sarb, status: Draft,
+     statement: "New application holding the insert library, series generator and bin builder",
+     fields: {external: false, technology: TBD after TS-001},
+     links: {realizes: [PROD-001]}}
+  - {id: SYS-002, type: System, name: Tool Catalog, owner: Sarb, status: Draft,
+     statement: "Existing catalog of tools with brand, model, SKU and product link",
+     fields: {external: false, existing: true, technology: TBD after TS-001},
+     links: {realizes: [PROD-002]}}
+  - {id: SYS-003, type: System, name: ToolTrace, owner: Sarb, status: Draft,
+     statement: "External tool that produces traced 3MF profiles (pucks)",
+     fields: {external: true}}
+  - {id: SYS-004, type: System, name: Bambu Studio, owner: Sarb, status: Draft,
+     statement: "External slicer that opens exported bins for the Bambu Lab P1S",
+     fields: {external: true}}
+
+  # ---------------- Services ----------------
+  - {id: SVC-001, type: Service, name: Catalog link service, owner: Claude Code, status: Draft,
+     statement: "Adds the Make insert link to catalog entries and passes identity to the library",
+     links: {partOf: [SYS-002], realizes: [FEAT-001]}}
+  - {id: SVC-002, type: Service, name: Insert library service, owner: Claude Code, status: Draft,
+     statement: "Looks up, opens and saves inserts and their revisions by brand and SKU",
+     links: {partOf: [SYS-001], realizes: [FEAT-002, FEAT-007], exposes: [API-001], uses: [DS-001, DS-002]}}
+  - {id: SVC-003, type: Service, name: Profile capture service, owner: Claude Code, status: Draft,
+     statement: "Turns a ToolTrace 3MF or Letter-paper photo into an accepted true-scale outline",
+     links: {partOf: [SYS-001], realizes: [FEAT-003, FEAT-004], exposes: [API-002], uses: [DS-002]}}
+  - {id: SVC-004, type: Service, name: Cavity geometry service, owner: Claude Code, status: Draft,
+     statement: "Holds regions and depths, previews them, and generates the subtractive cavity mesh",
+     links: {partOf: [SYS-001], realizes: [FEAT-005, FEAT-006, FEAT-007], exposes: [API-003]}}
+  - {id: SVC-005, type: Service, name: Series generation service, owner: Claude Code, status: Draft,
+     statement: "Applies recipes and patterns to SKU lists and reports per-SKU results",
+     links: {partOf: [SYS-001], realizes: [FEAT-008, FEAT-009], exposes: [API-004], uses: [DS-001]}}
+  - {id: SVC-006, type: Service, name: Bin builder service, owner: Claude Code, status: Draft,
+     statement: "Lays out, labels, validates, saves and exports bins",
+     links: {partOf: [SYS-001], realizes: [FEAT-010, FEAT-011, FEAT-012, FEAT-013], exposes: [API-005], uses: [DS-001, DS-002]}}
+
+  # ---------------- APIs ----------------
+  - {id: API-001, type: API, name: Insert library API, owner: Claude Code, status: Draft,
+     statement: "open(brand, model, sku) · lookup(brand, sku) · saveRevision(insert)"}
+  - {id: API-002, type: API, name: Capture API, owner: Claude Code, status: Draft,
+     statement: "import3mf(file) · selectMesh(id) · importPhoto(image) · setCorners(points) · acceptOutline(knownLength)"}
+  - {id: API-003, type: API, name: Geometry API, owner: Claude Code, status: Draft,
+     statement: "setRegions(boundaries) · setRecess(position, shape, size, clearance) · setDepths(heights, depths) · preview() · generate()"}
+  - {id: API-004, type: API, name: Series API, owner: Claude Code, status: Draft,
+     statement: "defineRecipe(rules) · runBatch(recipe, skus) → per-SKU results"}
+  - {id: API-005, type: API, name: Bin API, owner: Claude Code, status: Draft,
+     statement: "createBin(size, title) · place(insertRev, pose, label) · validate(printer) · export3mf(preset) · save() · open(id)"}
+
+  # ---------------- Data Stores ----------------
+  - {id: DS-001, type: DataStore, name: Library database, owner: Claude Code, status: Draft,
+     statement: "Inserts and revisions, component patterns with validation evidence, series recipes, bin projects"}
+  - {id: DS-002, type: DataStore, name: Source and mesh file store, owner: Claude Code, status: Draft,
+     statement: "Content-addressed ToolTrace 3MFs, photos, cavity meshes and exported bins"}
+
+  # ---------------- Integrations ----------------
+  - {id: INT-001, type: Integration, name: Catalog to insert library handoff, owner: Claude Code, status: Draft,
+     statement: "Catalog entry opens the insert workflow with brand, model and SKU (mechanism per ARCH-005)",
+     links: {connects: [SYS-002, SYS-001]}}
+  - {id: INT-002, type: Integration, name: ToolTrace 3MF import, owner: Claude Code, status: Draft,
+     statement: "Reads ToolTrace 3MF profiles at their stored scale",
+     links: {connects: [SYS-003, SYS-001]}}
+  - {id: INT-003, type: Integration, name: 3MF export to slicer, owner: Claude Code, status: Draft,
+     statement: "Writes printable 3MF bins that the slicer opens as one object",
+     links: {connects: [SYS-001, SYS-004]}}
+
+  # ---------------- Components ----------------
+  - {id: CMP-001, type: Component, name: Make insert link, owner: Claude Code, status: Draft,
+     statement: "Link on each catalog entry carrying its identity", links: {partOf: [SVC-001]}}
+  - {id: CMP-002, type: Component, name: Insert repository, owner: Claude Code, status: Draft,
+     statement: "Stores inserts keyed by (brand, SKU) as immutable revisions", links: {partOf: [SVC-002]}}
+  - {id: CMP-003, type: Component, name: Identity and lookup panel, owner: Claude Code, status: Draft,
+     statement: "Brand, model, SKU form that shows a matching saved insert", links: {partOf: [SVC-002]}}
+  - {id: CMP-004, type: Component, name: ToolTrace reader and puck picker, owner: Claude Code, status: Draft,
+     statement: "Parses 3MF meshes, keeps units, lets the user choose the puck", links: {partOf: [SVC-003]}}
+  - {id: CMP-005, type: Component, name: Paper rectifier, owner: Claude Code, status: Draft,
+     statement: "Finds the four Letter-paper corners, corrects perspective and sets mm scale", links: {partOf: [SVC-003]}}
+  - {id: CMP-006, type: Component, name: Outline editor, owner: Claude Code, status: Draft,
+     statement: "Equal-scale preview with corner and trace correction",
+     fields: {reuseCandidate: existing measurement interface}, links: {partOf: [SVC-003]}}
+  - {id: CMP-007, type: Component, name: Region and recess editor, owner: Claude Code, status: Draft,
+     statement: "Marks head, neck, shaft, grip and places the drive recess inside the head", links: {partOf: [SVC-004]}}
+  - {id: CMP-008, type: Component, name: Stepped-depth cavity builder, owner: Claude Code, status: Draft,
+     statement: "Extrudes each region and the recess to its depth and unions them into one negative solid", links: {partOf: [SVC-004]}}
+  - {id: CMP-009, type: Component, name: Cavity preview, owner: Claude Code, status: Draft,
+     statement: "Top view and cross-section showing each depth and derived differences",
+     fields: {reuseCandidate: existing measurement interface}, links: {partOf: [SVC-004]}}
+  - {id: CMP-010, type: Component, name: Mesh validity checker, owner: Claude Code, status: Draft,
+     statement: "Fails open or non-manifold meshes and checks dimensions", links: {partOf: [SVC-004]}}
+  - {id: CMP-011, type: Component, name: Pattern and recipe engine, owner: Claude Code, status: Draft,
+     statement: "Maps SKU configuration to patterns and overrides; tracks candidate, measured, fit-tested", links: {partOf: [SVC-005]}}
+  - {id: CMP-012, type: Component, name: Batch runner and SKU report, owner: Claude Code, status: Draft,
+     statement: "Runs a recipe per SKU, saves complete ones and lists missing inputs", links: {partOf: [SVC-005]}}
+  - {id: CMP-013, type: Component, name: Bin layout editor, owner: Claude Code, status: Draft,
+     statement: "Bin size, title, place and rotate inserts, per-placement labels", links: {partOf: [SVC-006]}}
+  - {id: CMP-014, type: Component, name: Layout validator, owner: Claude Code, status: Draft,
+     statement: "Overlap, edge clearance, floor thickness, label placement and build-area checks", links: {partOf: [SVC-006]}}
+  - {id: CMP-015, type: Component, name: 3MF bin exporter, owner: Claude Code, status: Draft,
+     statement: "Box minus placed negatives, plus title and labels, in a style preset",
+     fields: {reuseCandidate: existing 3MF generator (ICON V9 style)}, links: {partOf: [SVC-006]}}
+  - {id: CMP-016, type: Component, name: Bin project serializer, owner: Claude Code, status: Draft,
+     statement: "Saves and restores bins with pinned insert revisions", links: {partOf: [SVC-006]}}
+
+  # ---------------- Code (planned modules; paths set after TS-001) ----------------
+  - {id: CODE-001, type: Code, name: insert_repository, owner: Claude Code, status: Draft,
+     statement: "Revisioned insert storage keyed by brand and SKU", fields: {path: TBD, language: TBD}, links: {realizes: [CMP-002]}}
+  - {id: CODE-002, type: Code, name: tooltrace_reader, owner: Claude Code, status: Draft,
+     statement: "3MF mesh parsing with unit handling", fields: {path: TBD, language: TBD}, links: {realizes: [CMP-004]}}
+  - {id: CODE-003, type: Code, name: paper_rectifier, owner: Claude Code, status: Draft,
+     statement: "Corner detection, perspective correction and scaling to 215.9 × 279.4 mm", fields: {path: TBD, language: TBD}, links: {realizes: [CMP-005]}}
+  - {id: CODE-004, type: Code, name: stepped_cavity, owner: Claude Code, status: Draft,
+     statement: "Region extrusion by depth and union into a negative solid", fields: {path: TBD, language: TBD}, links: {realizes: [CMP-008]}}
+  - {id: CODE-005, type: Code, name: mesh_check, owner: Claude Code, status: Draft,
+     statement: "Watertight, manifold and dimension checks", fields: {path: TBD, language: TBD}, links: {realizes: [CMP-010]}}
+  - {id: CODE-006, type: Code, name: recipe_engine, owner: Claude Code, status: Draft,
+     statement: "Pattern selection, overrides and validation-status tracking", fields: {path: TBD, language: TBD}, links: {realizes: [CMP-011]}}
+  - {id: CODE-007, type: Code, name: layout_validator, owner: Claude Code, status: Draft,
+     statement: "The five layout checks against a printer profile", fields: {path: TBD, language: TBD}, links: {realizes: [CMP-014]}}
+  - {id: CODE-008, type: Code, name: bin_exporter, owner: Claude Code, status: Draft,
+     statement: "Bin boolean and 3MF writer with style presets", fields: {path: TBD, language: TBD}, links: {realizes: [CMP-015]}}
+  - {id: CODE-009, type: Code, name: project_serializer, owner: Claude Code, status: Draft,
+     statement: "Bin project save and load with pinned revisions", fields: {path: TBD, language: TBD}, links: {realizes: [CMP-016]}}

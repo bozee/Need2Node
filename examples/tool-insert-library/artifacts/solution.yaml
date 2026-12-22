@@ -1,0 +1,495 @@
+# =========================================================
+# Need2Node product content — SOLUTION layer
+# Product: Tool Insert Library and Bin Builder
+# Capabilities pass the swap test (no technology named).
+# All numeric targets (PC/FC/NFR) are PROPOSALS — the brief gives none.
+# Sarb to confirm or change them before any is set to Validated.
+# =========================================================
+need2node: 0.4.0
+layer: solution
+
+artifacts:
+
+  # ---------------- Capabilities ----------------
+  - id: CAP-001
+    type: Capability
+    name: Ability to carry a tool's identity into insert work without re-entry
+    statement: >
+      In order to select the tools to organize, I need the ability to carry a
+      tool's brand, model and SKU straight into insert work, so I can start
+      without retyping or mistyping it.
+    owner: Sarb
+    status: Draft
+    links: {hasCriterion: [PC-001, PC-002]}
+
+  - id: CAP-002
+    type: Capability
+    name: Ability to find and reuse a saved cavity by brand and SKU
+    statement: >
+      In order to find cavities already made, I need the ability to look up a
+      saved cavity by brand and SKU, so I can reuse it instead of measuring again.
+    owner: Sarb
+    status: Draft
+    links: {hasCriterion: [PC-003, PC-004]}
+
+  - id: CAP-003
+    type: Capability
+    name: Ability to capture a tool's top-view outline at true scale
+    statement: >
+      In order to capture a new tool, I need the ability to get its top-view
+      outline at true scale from inputs I already have, so I can trust the fit.
+    owner: Sarb
+    status: Draft
+    links: {hasCriterion: [PC-005, PC-006]}
+
+  - id: CAP-004
+    type: Capability
+    name: Ability to set cavity depth by tool region
+    statement: >
+      In order to specify how a tool seats, I need the ability to set a separate
+      depth for each region and feature, so I can seat the tool with clearance
+      for parts like the drive post.
+    owner: Sarb
+    status: Draft
+    links: {hasCriterion: [PC-007, PC-008]}
+
+  - id: CAP-005
+    type: Capability
+    name: Ability to produce cavities for a whole series from verified region patterns
+    statement: >
+      In order to produce cavities for related tools, I need the ability to
+      reuse region patterns with per-SKU overrides while seeing what was really
+      verified, so I can do a series at once without false confidence.
+    owner: Sarb
+    status: Draft
+    links: {hasCriterion: [PC-009, PC-010]}
+
+  - id: CAP-006
+    type: Capability
+    name: Ability to compose several cavities into one titled, labeled bin
+    statement: >
+      In order to arrange and label tools, I need the ability to place several
+      saved cavities in one bin with a title and a label per tool, so I can match
+      how I use my drawer.
+    owner: Sarb
+    status: Draft
+    links: {hasCriterion: [PC-011, PC-012]}
+
+  - id: CAP-007
+    type: Capability
+    name: Ability to detect layout problems before printing
+    statement: >
+      In order to check the bin, I need the ability to detect collisions, thin
+      walls or floors, label problems and oversize layouts, so I can fix them
+      before I print.
+    owner: Sarb
+    status: Draft
+    links: {hasCriterion: [PC-013]}
+
+  - id: CAP-008
+    type: Capability
+    name: Ability to produce a print-ready bin and reopen it unchanged
+    statement: >
+      In order to finish and keep a bin, I need the ability to produce a
+      printable file and reopen the exact project later, so I can reprint or
+      revise it without redoing work.
+    owner: Sarb
+    status: Draft
+    links: {hasCriterion: [PC-014, PC-015]}
+
+  # ---------------- Performance Criteria ----------------
+  # Pattern: [Metric] of [object] is [target] under [condition]
+  - {id: PC-001, type: PerformanceCriterion, name: Handoff time, owner: Sarb, status: Draft,
+     statement: "Time from choosing a catalog tool to an open, prefilled insert workspace is under 5 s and one action under normal use",
+     links: {tracesTo: [DO-001]}}
+  - {id: PC-002, type: PerformanceCriterion, name: Identity fidelity, owner: Sarb, status: Draft,
+     statement: "Share of handoffs where brand, model and SKU match the catalog entry exactly is 100% across all catalog entries",
+     links: {tracesTo: [DO-002]}}
+  - {id: PC-003, type: PerformanceCriterion, name: Reuse hit rate, owner: Sarb, status: Draft,
+     statement: "Share of lookups that show the saved insert when one exists for that brand and SKU is 100% from any entry path",
+     links: {tracesTo: [DO-003]}}
+  - {id: PC-004, type: PerformanceCriterion, name: Lookup time, owner: Sarb, status: Draft,
+     statement: "Time to show whether an insert exists for a brand and SKU is under 1 s with 500 inserts in the library",
+     links: {tracesTo: [DO-004]}}
+  - {id: PC-005, type: PerformanceCriterion, name: Outline scale error, owner: Sarb, status: Draft,
+     statement: "Length error of a captured outline is within ±0.5% of the tool's measured length under either capture method",
+     links: {tracesTo: [DO-005]}}
+  - {id: PC-006, type: PerformanceCriterion, name: Capture effort, owner: Sarb, status: Draft,
+     statement: "Time to accept an outline, including corrections, is under 3 min per tool for a typical ratchet",
+     links: {tracesTo: [DO-006]}}
+  - {id: PC-007, type: PerformanceCriterion, name: Depth accuracy, owner: Sarb, status: Draft,
+     statement: "Floor depth of each cavity region is within ±0.2 mm of the entered depth for all five ratchet depths",
+     links: {tracesTo: [DO-007]}}
+  - {id: PC-008, type: PerformanceCriterion, name: Feature clearance, owner: Sarb, status: Draft,
+     statement: "Clearance around the drive recess is at least the entered value, with the recess floor below the head seat, in 100% of ratchet cavities",
+     links: {tracesTo: [DO-008]}}
+  - {id: PC-009, type: PerformanceCriterion, name: Series user time, owner: Sarb, status: Draft,
+     statement: "User time per SKU in a series batch is under 1 min once the recipe exists, with complete SKUs never blocked by incomplete ones",
+     links: {tracesTo: [DO-009]}}
+  - {id: PC-010, type: PerformanceCriterion, name: Validation transparency, owner: Sarb, status: Draft,
+     statement: "Share of cavities showing their pattern validation status (candidate, measured, fit-tested) is 100%, with 0 candidates shown as confirmed",
+     links: {tracesTo: [DO-010]}}
+  - {id: PC-011, type: PerformanceCriterion, name: Bin layout time, owner: Sarb, status: Draft,
+     statement: "Time to place, rotate, title and label 2–6 saved inserts in a bin is under 5 min",
+     links: {tracesTo: [DO-011]}}
+  - {id: PC-012, type: PerformanceCriterion, name: Label coverage, owner: Sarb, status: Draft,
+     statement: "Share of placements with a distinct, readable label is 100% in every exported bin",
+     links: {tracesTo: [DO-012]}}
+  - {id: PC-013, type: PerformanceCriterion, name: Pre-print detection, owner: Sarb, status: Draft,
+     statement: "Share of overlap, edge-clearance, floor-thickness, label and build-area violations flagged before export is 100% for the selected printer",
+     links: {tracesTo: [DO-013]}}
+  - {id: PC-014, type: PerformanceCriterion, name: Export time, owner: Sarb, status: Draft,
+     statement: "Time from a valid layout to a printable file is under 30 s for a bin with up to 10 inserts",
+     links: {tracesTo: [DO-014]}}
+  - {id: PC-015, type: PerformanceCriterion, name: Reopen fidelity, owner: Sarb, status: Draft,
+     statement: "Share of saved project state (source profile, measurements, insert revisions, placements, labels) restored on reopen is 100%",
+     links: {tracesTo: [DO-015]}}
+
+  # ---------------- Solution ----------------
+  - id: SOL-001
+    type: Solution
+    name: Tool Insert Library and Bin Builder
+    statement: >
+      Connects the existing tool catalog to a reusable library of fitted
+      cavities, and composes saved cavities into titled, labeled, printable bins.
+    owner: Sarb
+    status: Draft
+    links:
+      provides: [CAP-001, CAP-002, CAP-003, CAP-004, CAP-005, CAP-006, CAP-007, CAP-008]
+      comprises: [PROD-001, PROD-002]
+
+  # ---------------- Products ----------------
+  - id: PROD-001
+    type: Product
+    name: Insert Library and Bin Builder
+    statement: New app that captures tools, builds and stores cavities, generates series, and builds and exports bins.
+    owner: Sarb
+    status: Draft
+    links:
+      hasFeature: [FEAT-002, FEAT-003, FEAT-004, FEAT-005, FEAT-006, FEAT-007,
+                   FEAT-008, FEAT-009, FEAT-010, FEAT-011, FEAT-012, FEAT-013]
+
+  - id: PROD-002
+    type: Product
+    name: Tool Catalog
+    statement: Existing catalog of tools (brand, model, SKU, product link). Gains one link into the insert workflow.
+    owner: Sarb
+    status: Draft
+    fields: {existing: true}
+    notes: Technology and integration mechanism still open — inspect before choosing (see TS-001).
+    links:
+      hasFeature: [FEAT-001]
+
+  # ---------------- Features ----------------
+  # Pattern: In order to [capability], I need [feature], so I can [benefit]
+  - id: FEAT-001
+    type: Feature
+    name: Catalog "Make insert" link
+    statement: >
+      In order to carry a tool's identity into insert work, I need a link on
+      each catalog entry that opens the insert workflow prefilled, so I can start
+      from the tool I'm looking at.
+    owner: Claude Code
+    status: Draft
+    links: {enables: [CAP-001], hasCriterion: [FC-001, FC-002]}
+
+  - id: FEAT-002
+    type: Feature
+    name: Tool identity form with library lookup
+    statement: >
+      In order to carry identity in and reuse saved cavities, I need an identity
+      form that checks the library by brand and SKU, so I can see and revise an
+      existing insert instead of starting over.
+    owner: Claude Code
+    status: Draft
+    links: {enables: [CAP-001, CAP-002], hasCriterion: [FC-003, FC-004]}
+
+  - id: FEAT-003
+    type: Feature
+    name: ToolTrace 3MF import with puck selection
+    statement: >
+      In order to capture an outline at true scale, I need to import a ToolTrace
+      3MF and pick the puck mesh, so I can reuse traces I already made.
+    owner: Claude Code
+    status: Draft
+    links: {enables: [CAP-003], hasCriterion: [FC-005, FC-006]}
+
+  - id: FEAT-004
+    type: Feature
+    name: Letter-paper photo capture
+    statement: >
+      In order to capture an outline at true scale, I need to photograph a tool
+      on US Letter paper, correct the four corners and trace, and check a known
+      length, so I can capture tools with just a phone.
+    owner: Claude Code
+    status: Draft
+    links: {enables: [CAP-003], hasCriterion: [FC-007, FC-008]}
+
+  - id: FEAT-005
+    type: Feature
+    name: Region and drive-recess marking
+    statement: >
+      In order to set depth by region, I need to mark head, neck, shaft and grip
+      along the outline and place the drive recess in the head, so I can give
+      each part its own depth.
+    owner: Claude Code
+    status: Draft
+    links: {enables: [CAP-004], hasCriterion: [FC-009]}
+
+  - id: FEAT-006
+    type: Feature
+    name: Heights-and-depths entry with stepped preview
+    statement: >
+      In order to set depth by region, I need separate inputs for tool heights
+      and pocket depths with a top-view and cross-section preview, so I can see
+      the steps before generating.
+    owner: Claude Code
+    status: Draft
+    links: {enables: [CAP-004], hasCriterion: [FC-010]}
+
+  - id: FEAT-007
+    type: Feature
+    name: Cavity mesh generation and insert save
+    statement: >
+      In order to set depth by region and reuse the result, I need to generate
+      the cavity as a subtractive mesh and save it as an insert revision, so I can
+      use the same tool in many bins.
+    owner: Claude Code
+    status: Draft
+    links: {enables: [CAP-004, CAP-002], hasCriterion: [FC-011, FC-012, FC-013]}
+
+  - id: FEAT-008
+    type: Feature
+    name: Component pattern library with validation status
+    statement: >
+      In order to produce series cavities from verified patterns, I need a
+      library of region patterns that records which SKUs each was measured or
+      fit-tested against, so I can tell a candidate from a confirmed fit.
+    owner: Claude Code
+    status: Draft
+    links: {enables: [CAP-005], hasCriterion: [FC-014]}
+
+  - id: FEAT-009
+    type: Feature
+    name: Series recipe and batch generator
+    statement: >
+      In order to produce series cavities, I need a recipe that maps each SKU's
+      configuration to patterns and overrides and reports missing measurements,
+      so I can run a whole series and see what still needs input.
+    owner: Claude Code
+    status: Draft
+    fields: {firstRecipe: ICON G2 ratchets — selectors for head/neck, drive recess, shaft, grip}
+    links: {enables: [CAP-005], hasCriterion: [FC-015, FC-016]}
+
+  - id: FEAT-010
+    type: Feature
+    name: Bin layout editor with title, labels and style presets
+    statement: >
+      In order to compose a labeled bin, I need to set bin size and title, place
+      and rotate saved inserts and label each placement, so I can build bins that
+      match my drawer.
+    owner: Claude Code
+    status: Draft
+    links: {enables: [CAP-006], hasCriterion: [FC-017, FC-018]}
+
+  - id: FEAT-011
+    type: Feature
+    name: Layout validator
+    statement: >
+      In order to detect problems before printing, I need checks for overlap,
+      edge clearance, floor thickness, label placement and build area, so I can
+      fix a layout before export.
+    owner: Claude Code
+    status: Draft
+    links: {enables: [CAP-007], hasCriterion: [FC-019]}
+
+  - id: FEAT-012
+    type: Feature
+    name: Printable 3MF export with style presets
+    statement: >
+      In order to produce a print-ready bin, I need 3MF export with a selectable
+      style preset (ICON V9 first), so I can slice and print straight away.
+    owner: Claude Code
+    status: Draft
+    links: {enables: [CAP-008], hasCriterion: [FC-020]}
+
+  - id: FEAT-013
+    type: Feature
+    name: Bin project save and reopen with pinned revisions
+    statement: >
+      In order to reopen a bin unchanged, I need projects that save each
+      placement's insert revision, label and position, so I can reprint or revise
+      later.
+    owner: Claude Code
+    status: Draft
+    links: {enables: [CAP-008], hasCriterion: [FC-021]}
+
+  # ---------------- Feature Criteria ----------------
+  # Each is the feature's share of one capability criterion.
+  - {id: FC-001, type: FeatureCriterion, name: One-action open, owner: Claude Code, status: Draft,
+     statement: "Number of actions from a catalog entry to a prefilled insert workspace is 1 for every catalog entry",
+     links: {tracesTo: [PC-001]}}
+  - {id: FC-002, type: FeatureCriterion, name: Identity passed unchanged, owner: Claude Code, status: Draft,
+     statement: "Share of handoffs passing brand, model and SKU unchanged, including special characters, is 100%",
+     links: {tracesTo: [PC-002]}}
+  - {id: FC-003, type: FeatureCriterion, name: Manual-entry match, owner: Claude Code, status: Draft,
+     statement: "Share of manual entries that show the saved insert on an exact brand and SKU match is 100%",
+     links: {tracesTo: [PC-003]}}
+  - {id: FC-004, type: FeatureCriterion, name: Form lookup time, owner: Claude Code, status: Draft,
+     statement: "Response time of the identity lookup is under 1 s with 500 inserts",
+     links: {tracesTo: [PC-004]}}
+  - {id: FC-005, type: FeatureCriterion, name: 3MF scale preserved, owner: Claude Code, status: Draft,
+     statement: "Scale drift from the stored 3MF units is 0% on import",
+     links: {tracesTo: [PC-005]}}
+  - {id: FC-006, type: FeatureCriterion, name: Puck pick effort, owner: Claude Code, status: Draft,
+     statement: "Clicks to choose the puck in a multi-mesh 3MF is at most 2",
+     links: {tracesTo: [PC-006]}}
+  - {id: FC-007, type: FeatureCriterion, name: Photo scale error, owner: Claude Code, status: Draft,
+     statement: "Length error after corner correction and known-length check is within ±0.5% with all four paper corners visible",
+     links: {tracesTo: [PC-005]}}
+  - {id: FC-008, type: FeatureCriterion, name: Photo correction time, owner: Claude Code, status: Draft,
+     statement: "Time to correct corners and trace is under 2 min per photo",
+     links: {tracesTo: [PC-006]}}
+  - {id: FC-009, type: FeatureCriterion, name: Recess placement guard, owner: Claude Code, status: Draft,
+     statement: "Share of drive recesses placed outside the head region that are rejected is 100%",
+     links: {tracesTo: [PC-008]}}
+  - {id: FC-010, type: FeatureCriterion, name: Preview depth fidelity, owner: Claude Code, status: Draft,
+     statement: "Depths shown in top view and cross-section match entered values to 0.1 mm, with derived extra depth shown (29 − 16 = 13 mm)",
+     links: {tracesTo: [PC-007]}}
+  - {id: FC-011, type: FeatureCriterion, name: Mesh depth accuracy, owner: Claude Code, status: Draft,
+     statement: "Floor depth in the generated mesh is within ±0.2 mm of each entered depth",
+     links: {tracesTo: [PC-007]}}
+  - {id: FC-012, type: FeatureCriterion, name: Mesh recess clearance, owner: Claude Code, status: Draft,
+     statement: "Drive recess clearance in the mesh is at least the entered clearance in 100% of cavities",
+     links: {tracesTo: [PC-008]}}
+  - {id: FC-013, type: FeatureCriterion, name: Saved insert retrievable, owner: Claude Code, status: Draft,
+     statement: "Share of saved inserts retrievable by brand and SKU immediately after save is 100%",
+     links: {tracesTo: [PC-003]}}
+  - {id: FC-014, type: FeatureCriterion, name: Pattern evidence recorded, owner: Claude Code, status: Draft,
+     statement: "Share of patterns recording the SKUs they were measured or fit-tested against is 100%",
+     links: {tracesTo: [PC-010]}}
+  - {id: FC-015, type: FeatureCriterion, name: Partial batch proceeds, owner: Claude Code, status: Draft,
+     statement: "Share of complete SKUs produced while incomplete ones are flagged is 100% per batch",
+     links: {tracesTo: [PC-009]}}
+  - {id: FC-016, type: FeatureCriterion, name: Per-SKU report, owner: Claude Code, status: Draft,
+     statement: "Share of SKU results showing pattern, overrides, missing measurements and validation status is 100%",
+     links: {tracesTo: [PC-010]}}
+  - {id: FC-017, type: FeatureCriterion, name: Two-insert layout time, owner: Claude Code, status: Draft,
+     statement: "Time to place and label two saved inserts is under 2 min",
+     links: {tracesTo: [PC-011]}}
+  - {id: FC-018, type: FeatureCriterion, name: Label required, owner: Claude Code, status: Draft,
+     statement: "Share of placements that must have a label before export is 100%",
+     links: {tracesTo: [PC-012]}}
+  - {id: FC-019, type: FeatureCriterion, name: All checks run, owner: Claude Code, status: Draft,
+     statement: "Share of the five check types run before every export is 100%, each violation located on the layout",
+     links: {tracesTo: [PC-013]}}
+  - {id: FC-020, type: FeatureCriterion, name: Export speed, owner: Claude Code, status: Draft,
+     statement: "Export time for a 10-insert bin is under 30 s on the user's laptop",
+     links: {tracesTo: [PC-014]}}
+  - {id: FC-021, type: FeatureCriterion, name: Pinned revisions restored, owner: Claude Code, status: Draft,
+     statement: "Share of placements that reopen at their pinned insert revision is 100%",
+     links: {tracesTo: [PC-015]}}
+
+  # ---------------- NFRs ----------------
+  - id: NFR-001
+    type: NFR
+    name: Geometric validity
+    statement: "Share of generated and exported meshes that are closed, manifold and within 0.05 mm of model dimensions is 100%"
+    owner: Sarb
+    status: Draft
+    fields: {quality: Reliability}
+    links: {constrains: [FEAT-007, FEAT-012]}
+
+  - id: NFR-002
+    type: NFR
+    name: Revision durability
+    statement: "Share of saved insert revisions and source captures that stay unchanged and retrievable is 100% for the life of the library"
+    owner: Sarb
+    status: Draft
+    fields: {quality: Reliability}
+    links: {constrains: [SYS-001]}
+
+  - id: NFR-003
+    type: NFR
+    name: Extensible to other brands and tool types
+    statement: "Core-model code changes needed to add a brand or tool type is 0; new types are added as region schemas and patterns (data)"
+    owner: Sarb
+    status: Draft
+    fields: {quality: Scalability}
+    links: {constrains: [PROD-001]}
+
+  - id: NFR-004
+    type: NFR
+    name: Geometry performance
+    statement: "Time to generate one insert mesh is under 10 s on the user's laptop"
+    owner: Sarb
+    status: Draft
+    fields: {quality: Performance}
+    links: {constrains: [SVC-004]}
+
+  - id: NFR-005
+    type: NFR
+    name: Catalog identity preserved
+    statement: "Changes to the catalog's existing identity fields and links needed for integration is 0, beyond one added link per entry"
+    owner: Sarb
+    status: Draft
+    fields: {quality: Compliance}
+    evidence: ["Brief — Product Model: preserve the catalog's existing identity and links"]
+    links: {constrains: [PROD-002, FEAT-001]}
+
+  # ---------------- Architecture decisions ----------------
+  - id: ARCH-001
+    type: Architecture
+    name: Ports-and-adapters core
+    statement: >
+      The domain (Insert, Component Pattern, Series Recipe, Bin Project) sits
+      behind ports — CatalogPort, CapturePort, GeometryPort, LibraryStorePort,
+      ExportPort. Catalog, ToolTrace, photo and 3MF handling are adapters.
+    owner: Sarb
+    status: Draft
+    links: {realizes: [NFR-003, NFR-005]}
+
+  - id: ARCH-002
+    type: Architecture
+    name: Insert stored as a subtractive volume
+    statement: >
+      Each insert saves its cavity as a negative solid. A bin is generated at
+      export as box minus placed negatives. Labels live on placements, not inserts.
+    owner: Sarb
+    status: Draft
+    evidence: ["Brief — Product Model: the insert mesh represents the volume to subtract"]
+    links: {realizes: [NFR-001, NFR-004]}
+
+  - id: ARCH-003
+    type: Architecture
+    name: Append-only revisions with content-addressed sources
+    statement: >
+      Insert and bin revisions are immutable; a revise creates a new revision.
+      Placements pin an insert revision. Source 3MFs and photos are stored by
+      content hash and never overwritten.
+    owner: Sarb
+    status: Draft
+    links: {realizes: [NFR-002]}
+
+  - id: ARCH-004
+    type: Architecture
+    name: Tool-type region schemas as data
+    statement: >
+      A tool type is a schema of regions and features. Ratchet = head, neck,
+      shaft, grip + drive recess. Adding a tool type adds a schema and patterns,
+      not code.
+    owner: Sarb
+    status: Draft
+    links: {realizes: [NFR-003]}
+
+  - id: ARCH-005
+    type: Architecture
+    name: Catalog handoff by identity link
+    statement: >
+      The catalog opens the insert workflow with brand, model and SKU as
+      parameters; the library keys inserts on (brand, SKU). Exact mechanism
+      (URL, file, shared store) decided after inspecting the catalog.
+    owner: Sarb
+    status: Draft
+    notes: Open decision — brief leaves catalog technology and integration mechanism open.
+    links: {realizes: [NFR-005]}

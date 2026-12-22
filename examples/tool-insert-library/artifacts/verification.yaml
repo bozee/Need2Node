@@ -1,0 +1,210 @@
+# =========================================================
+# Need2Node product content — VERIFICATION layer
+# Product: Tool Insert Library and Bin Builder
+# One Test type: TST-### with level + quality.
+# Outcome and Guardrail tests are HUMAN-OWNED holdouts: drafted
+# here at Sarb's request; agents must not edit or tune to them.
+# =========================================================
+need2node: 0.4.0
+layer: verification
+
+artifacts:
+
+  # ---------------- Outcome tests (human-owned) ----------------
+  - {id: TST-001, type: Test, name: Catalog-to-insert trial, owner: Sarb, status: Draft,
+     fields: {level: Outcome, quality: Usability},
+     statement: "Start inserts for 10 catalog tools; time each start, count wrong identities, time each existing-insert lookup",
+     links: {verifies: [DO-001, DO-002, DO-004]}}
+  - {id: TST-002, type: Test, name: Re-measure and rework audit, owner: Sarb, status: Draft,
+     fields: {level: Outcome, quality: Functional},
+     statement: "Across the first 10 bins, count tools traced or measured more than once and time each reopen-and-change",
+     links: {verifies: [DO-003, DO-015]}}
+  - {id: TST-003, type: Test, name: Outline capture trial, owner: Sarb, status: Draft,
+     fields: {level: Outcome, quality: Usability},
+     statement: "Capture 5 tools by 3MF and by photo; compare outline length with calipers and time each capture",
+     links: {verifies: [DO-005, DO-006]}}
+  - {id: TST-004, type: Test, name: First-print fit trial, owner: Sarb, status: Draft,
+     fields: {level: Outcome, quality: Functional},
+     statement: "Print a bin with ICON 70446 and two other G2 ratchets; record seating height, drive-post clearance and any reprint caused by a layout problem",
+     links: {verifies: [DO-007, DO-008, DO-013]}}
+  - {id: TST-005, type: Test, name: Series throughput trial, owner: Sarb, status: Draft,
+     fields: {level: Outcome, quality: Functional},
+     statement: "Run the ICON G2 recipe over at least 5 SKUs; time user effort per SKU and count cavities from unverified patterns that were not flagged",
+     links: {verifies: [DO-009, DO-010]}}
+  - {id: TST-006, type: Test, name: Bin build and use trial, owner: Sarb, status: Draft,
+     fields: {level: Outcome, quality: Usability},
+     statement: "Build and export 3 bins; time layout and export; after 2 weeks of use, count tools returned to the wrong cavity",
+     links: {verifies: [DO-011, DO-012, DO-014]}}
+
+  # ---------------- Guardrail tests (human-owned, pass/fail) ----------------
+  - {id: TST-007, type: Test, name: No export with open errors, owner: Sarb, status: Draft,
+     fields: {level: Guardrail, quality: Reliability},
+     statement: "FAIL if any export path produces a file while a validation error is unresolved",
+     links: {verifies: [EJ-001]}}
+  - {id: TST-008, type: Test, name: No candidate shown as confirmed, owner: Sarb, status: Draft,
+     fields: {level: Guardrail, quality: Functional},
+     statement: "FAIL if any screen, batch report or export shows a candidate pattern as measured, fit-tested or confirmed",
+     links: {verifies: [EJ-002]}}
+  - {id: TST-009, type: Test, name: Saved work never changes, owner: Sarb, status: Draft,
+     fields: {level: Guardrail, quality: Reliability},
+     statement: "FAIL if the content hash of any saved insert revision or source capture changes, or one goes missing",
+     links: {verifies: [EJ-003]}}
+  - {id: TST-010, type: Test, name: Every placement labeled, owner: Sarb, status: Draft,
+     fields: {level: Guardrail, quality: Usability},
+     statement: "FAIL if an exported bin has a placement with no label, or a label outside the printable area",
+     links: {verifies: [SJ-001]}}
+
+  # ---------------- Capability tests ----------------
+  - {id: TST-011, type: Test, name: Identity handoff capability, owner: Claude Code, status: Draft,
+     fields: {level: Capability, quality: Performance}, statement: "Measure PC-001 and PC-002 over all catalog entries",
+     links: {verifies: [CAP-001, PC-001, PC-002]}}
+  - {id: TST-012, type: Test, name: Reuse capability, owner: Claude Code, status: Draft,
+     fields: {level: Capability, quality: Performance}, statement: "Measure PC-003 and PC-004 with a 500-insert library",
+     links: {verifies: [CAP-002, PC-003, PC-004]}}
+  - {id: TST-013, type: Test, name: True-scale capture capability, owner: Claude Code, status: Draft,
+     fields: {level: Capability, quality: Functional}, statement: "Measure PC-005 and PC-006 on 5 reference tools by both methods",
+     links: {verifies: [CAP-003, PC-005, PC-006]}}
+  - {id: TST-014, type: Test, name: Stepped-depth capability, owner: Claude Code, status: Draft,
+     fields: {level: Capability, quality: Functional}, statement: "Measure PC-007 and PC-008 on generated ratchet cavities",
+     links: {verifies: [CAP-004, PC-007, PC-008]}}
+  - {id: TST-015, type: Test, name: Series capability, owner: Claude Code, status: Draft,
+     fields: {level: Capability, quality: Functional}, statement: "Measure PC-009 and PC-010 on a mixed-completeness ICON G2 batch",
+     links: {verifies: [CAP-005, PC-009, PC-010]}}
+  - {id: TST-016, type: Test, name: Bin composition capability, owner: Claude Code, status: Draft,
+     fields: {level: Capability, quality: Usability}, statement: "Measure PC-011 and PC-012 building 2-, 4- and 6-insert bins",
+     links: {verifies: [CAP-006, PC-011, PC-012]}}
+  - {id: TST-017, type: Test, name: Pre-print detection capability, owner: Claude Code, status: Draft,
+     fields: {level: Capability, quality: Reliability}, statement: "Measure PC-013 with a seeded set of invalid layouts, one per check type",
+     links: {verifies: [CAP-007, PC-013]}}
+  - {id: TST-018, type: Test, name: Export and reopen capability, owner: Claude Code, status: Draft,
+     fields: {level: Capability, quality: Performance}, statement: "Measure PC-014 and PC-015 on a 10-insert bin",
+     links: {verifies: [CAP-008, PC-014, PC-015]}}
+
+  # ---------------- Solution and Product tests ----------------
+  - {id: TST-019, type: Test, name: End-to-end solution run, owner: Claude Code, status: Draft,
+     fields: {level: Solution, quality: Functional},
+     statement: "Catalog entry → captured and saved insert → labeled two-insert bin → 3MF opens in the slicer",
+     links: {verifies: [SOL-001]}}
+  - {id: TST-020, type: Test, name: Insert Library product check, owner: Claude Code, status: Draft,
+     fields: {level: Product, quality: Functional}, statement: "All Insert Library features pass their feature tests in one build",
+     links: {verifies: [PROD-001]}}
+  - {id: TST-021, type: Test, name: Catalog product regression, owner: Claude Code, status: Draft,
+     fields: {level: Product, quality: Functional}, statement: "Catalog identity and links unchanged after the Make insert link is added",
+     links: {verifies: [PROD-002]}}
+
+  # ---------------- Feature tests ----------------
+  - {id: TST-022, type: Test, name: Make insert link, owner: Claude Code, status: Draft, fields: {level: Feature, quality: Functional},
+     statement: "Check FC-001 and FC-002 for every catalog entry, including special characters", links: {verifies: [FEAT-001, FC-001, FC-002]}}
+  - {id: TST-023, type: Test, name: Identity form lookup, owner: Claude Code, status: Draft, fields: {level: Feature, quality: Performance},
+     statement: "Check FC-003 and FC-004", links: {verifies: [FEAT-002, FC-003, FC-004]}}
+  - {id: TST-024, type: Test, name: ToolTrace import, owner: Claude Code, status: Draft, fields: {level: Feature, quality: Functional},
+     statement: "Check FC-005 and FC-006 with single- and multi-mesh files", links: {verifies: [FEAT-003, FC-005, FC-006]}}
+  - {id: TST-025, type: Test, name: Photo capture, owner: Claude Code, status: Draft, fields: {level: Feature, quality: Functional},
+     statement: "Check FC-007 and FC-008 on 10 photos with varied angle and light", links: {verifies: [FEAT-004, FC-007, FC-008]}}
+  - {id: TST-026, type: Test, name: Region marking, owner: Claude Code, status: Draft, fields: {level: Feature, quality: Functional},
+     statement: "Check FC-009", links: {verifies: [FEAT-005, FC-009]}}
+  - {id: TST-027, type: Test, name: Stepped preview, owner: Claude Code, status: Draft, fields: {level: Feature, quality: Functional},
+     statement: "Check FC-010", links: {verifies: [FEAT-006, FC-010]}}
+  - {id: TST-028, type: Test, name: Cavity generation and save, owner: Claude Code, status: Draft, fields: {level: Feature, quality: Functional},
+     statement: "Check FC-011, FC-012 and FC-013", links: {verifies: [FEAT-007, FC-011, FC-012, FC-013]}}
+  - {id: TST-029, type: Test, name: Pattern library, owner: Claude Code, status: Draft, fields: {level: Feature, quality: Functional},
+     statement: "Check FC-014", links: {verifies: [FEAT-008, FC-014]}}
+  - {id: TST-030, type: Test, name: Series batch, owner: Claude Code, status: Draft, fields: {level: Feature, quality: Functional},
+     statement: "Check FC-015 and FC-016", links: {verifies: [FEAT-009, FC-015, FC-016]}}
+  - {id: TST-031, type: Test, name: Bin layout editor, owner: Claude Code, status: Draft, fields: {level: Feature, quality: Usability},
+     statement: "Check FC-017 and FC-018", links: {verifies: [FEAT-010, FC-017, FC-018]}}
+  - {id: TST-032, type: Test, name: Layout validator, owner: Claude Code, status: Draft, fields: {level: Feature, quality: Reliability},
+     statement: "Check FC-019 with one seeded violation per check type", links: {verifies: [FEAT-011, FC-019]}}
+  - {id: TST-033, type: Test, name: 3MF export, owner: Claude Code, status: Draft, fields: {level: Feature, quality: Performance},
+     statement: "Check FC-020", links: {verifies: [FEAT-012, FC-020]}}
+  - {id: TST-034, type: Test, name: Project save and reopen, owner: Claude Code, status: Draft, fields: {level: Feature, quality: Reliability},
+     statement: "Check FC-021", links: {verifies: [FEAT-013, FC-021]}}
+
+  # ---------------- Story tests (driven by scenarios) ----------------
+  - {id: TST-035, type: Test, name: US-001 scenarios, owner: Claude Code, status: Draft, fields: {level: Story, quality: Functional},
+     statement: "Automate SCN-001", links: {verifies: [US-001, SCN-001]}}
+  - {id: TST-036, type: Test, name: US-002 scenarios, owner: Claude Code, status: Draft, fields: {level: Story, quality: Functional},
+     statement: "Automate SCN-002", links: {verifies: [US-002, SCN-002]}}
+  - {id: TST-037, type: Test, name: US-003 scenarios, owner: Claude Code, status: Draft, fields: {level: Story, quality: Functional},
+     statement: "Automate SCN-003", links: {verifies: [US-003, SCN-003]}}
+  - {id: TST-038, type: Test, name: US-004 scenarios, owner: Claude Code, status: Draft, fields: {level: Story, quality: Functional},
+     statement: "Automate SCN-004 and SCN-005", links: {verifies: [US-004, SCN-004, SCN-005]}}
+  - {id: TST-039, type: Test, name: US-005 scenarios, owner: Claude Code, status: Draft, fields: {level: Story, quality: Functional},
+     statement: "Automate SCN-006", links: {verifies: [US-005, SCN-006]}}
+  - {id: TST-040, type: Test, name: US-006 scenarios, owner: Claude Code, status: Draft, fields: {level: Story, quality: Functional},
+     statement: "Automate SCN-007", links: {verifies: [US-006, SCN-007]}}
+  - {id: TST-041, type: Test, name: US-007 scenarios, owner: Claude Code, status: Draft, fields: {level: Story, quality: Functional},
+     statement: "Automate SCN-008", links: {verifies: [US-007, SCN-008]}}
+  - {id: TST-042, type: Test, name: US-008 scenarios, owner: Claude Code, status: Draft, fields: {level: Story, quality: Functional},
+     statement: "Automate SCN-009", links: {verifies: [US-008, SCN-009]}}
+  - {id: TST-043, type: Test, name: US-009 scenarios, owner: Claude Code, status: Draft, fields: {level: Story, quality: Functional},
+     statement: "Automate SCN-010", links: {verifies: [US-009, SCN-010]}}
+  - {id: TST-044, type: Test, name: US-010 scenarios, owner: Claude Code, status: Draft, fields: {level: Story, quality: Functional},
+     statement: "Automate SCN-011", links: {verifies: [US-010, SCN-011]}}
+  - {id: TST-045, type: Test, name: US-011 scenarios, owner: Claude Code, status: Draft, fields: {level: Story, quality: Functional},
+     statement: "Automate SCN-012", links: {verifies: [US-011, SCN-012]}}
+  - {id: TST-046, type: Test, name: US-012 scenarios, owner: Claude Code, status: Draft, fields: {level: Story, quality: Functional},
+     statement: "Automate SCN-013 (slicer open checked by hand)", links: {verifies: [US-012, SCN-013]}}
+  - {id: TST-047, type: Test, name: US-013 scenarios, owner: Claude Code, status: Draft, fields: {level: Story, quality: Functional},
+     statement: "Automate SCN-014", links: {verifies: [US-013, SCN-014]}}
+  - {id: TST-048, type: Test, name: TS-001 review, owner: Claude Code, status: Draft, fields: {level: Story, quality: Functional},
+     statement: "Review the inventory against SCN-015", links: {verifies: [TS-001, SCN-015]}}
+  - {id: TST-049, type: Test, name: TS-002 scenarios, owner: Claude Code, status: Draft, fields: {level: Story, quality: Reliability},
+     statement: "Automate SCN-016", links: {verifies: [TS-002, SCN-016]}}
+  - {id: TST-050, type: Test, name: TS-003 scenarios, owner: Claude Code, status: Draft, fields: {level: Story, quality: Reliability},
+     statement: "Automate SCN-017", links: {verifies: [TS-003, SCN-017]}}
+  - {id: TST-051, type: Test, name: TS-004 comparison, owner: Claude Code, status: Draft, fields: {level: Story, quality: Functional},
+     statement: "Run the SCN-018 comparison and file the discrepancy report", links: {verifies: [TS-004, SCN-018]}}
+
+  # ---------------- Architecture / NFR tests ----------------
+  - {id: TST-052, type: Test, name: Domain runs without adapters, owner: Claude Code, status: Draft, fields: {level: Architecture, quality: Compliance},
+     statement: "Domain tests pass with in-memory fakes for every port; catalog fields untouched", links: {verifies: [ARCH-001, NFR-005]}}
+  - {id: TST-053, type: Test, name: Negative-volume geometry, owner: Claude Code, status: Draft, fields: {level: Architecture, quality: Performance},
+     statement: "Every insert and bin mesh is manifold, within 0.05 mm, and an insert generates in under 10 s", links: {verifies: [ARCH-002, NFR-001, NFR-004]}}
+  - {id: TST-054, type: Test, name: Revision immutability, owner: Claude Code, status: Draft, fields: {level: Architecture, quality: Reliability},
+     statement: "Hash audit of all revisions and sources after 100 random revise operations", links: {verifies: [ARCH-003, NFR-002]}}
+  - {id: TST-055, type: Test, name: New tool type as data, owner: Claude Code, status: Draft, fields: {level: Architecture, quality: Scalability},
+     statement: "Add a combination-wrench schema with no core-model code change and generate one insert", links: {verifies: [ARCH-004, NFR-003]}}
+  - {id: TST-056, type: Test, name: Catalog handoff swap, owner: Claude Code, status: Draft, fields: {level: Architecture, quality: Compliance},
+     statement: "Swap the handoff adapter (link vs file) with no domain change", links: {verifies: [ARCH-005]}}
+
+  # ---------------- System tests ----------------
+  - {id: TST-057, type: Test, name: Milestone 1 end to end, owner: Claude Code, status: Draft, fields: {level: System, quality: Functional},
+     statement: "ICON 70446 from catalog to saved insert, checking scale, regions, stepped depths and reuse", links: {verifies: [SYS-001, SYS-002]}}
+  - {id: TST-058, type: Test, name: External tool compatibility, owner: Claude Code, status: Draft, fields: {level: System, quality: Functional},
+     statement: "Current ToolTrace export imports cleanly; current Bambu Studio opens an exported bin", links: {verifies: [SYS-003, SYS-004]}}
+
+  # ---------------- Integration / API tests ----------------
+  - {id: TST-059, type: Test, name: Catalog handoff contract, owner: Claude Code, status: Draft, fields: {level: Integration, quality: Functional},
+     statement: "Identity round-trips from catalog to library for sample entries", links: {verifies: [INT-001, API-001]}}
+  - {id: TST-060, type: Test, name: ToolTrace import contract, owner: Claude Code, status: Draft, fields: {level: Integration, quality: Functional},
+     statement: "Sample ToolTrace files import with units and mesh list intact", links: {verifies: [INT-002, API-002]}}
+  - {id: TST-061, type: Test, name: Slicer export contract, owner: Claude Code, status: Draft, fields: {level: Integration, quality: Functional},
+     statement: "Exported 3MF passes a 3MF validator and loads as one object", links: {verifies: [INT-003, API-005]}}
+  - {id: TST-062, type: Test, name: Geometry and series API contracts, owner: Claude Code, status: Draft, fields: {level: Integration, quality: Functional},
+     statement: "Request and response shapes and errors for API-003 and API-004", links: {verifies: [API-003, API-004]}}
+
+  # ---------------- Component tests ----------------
+  - {id: TST-063, type: Test, name: Catalog link service, owner: Claude Code, status: Draft, fields: {level: Component, quality: Functional},
+     statement: "Link renders and encodes identity", links: {verifies: [SVC-001, CMP-001]}}
+  - {id: TST-064, type: Test, name: Insert library service, owner: Claude Code, status: Draft, fields: {level: Component, quality: Functional},
+     statement: "Lookup, open and save revision against a test database", links: {verifies: [SVC-002, CMP-002, CMP-003, DS-001]}}
+  - {id: TST-065, type: Test, name: Profile capture service, owner: Claude Code, status: Draft, fields: {level: Component, quality: Functional},
+     statement: "3MF and photo capture against fixture files", links: {verifies: [SVC-003, CMP-004, CMP-005, CMP-006, DS-002]}}
+  - {id: TST-066, type: Test, name: Cavity geometry service, owner: Claude Code, status: Draft, fields: {level: Component, quality: Functional},
+     statement: "Regions, preview and generation against fixture outlines", links: {verifies: [SVC-004, CMP-007, CMP-008, CMP-009, CMP-010]}}
+  - {id: TST-067, type: Test, name: Series generation service, owner: Claude Code, status: Draft, fields: {level: Component, quality: Functional},
+     statement: "Recipe application and batch report against fixture SKUs", links: {verifies: [SVC-005, CMP-011, CMP-012]}}
+  - {id: TST-068, type: Test, name: Bin builder service, owner: Claude Code, status: Draft, fields: {level: Component, quality: Functional},
+     statement: "Layout, validation, export and save against fixture inserts", links: {verifies: [SVC-006, CMP-013, CMP-014, CMP-015, CMP-016]}}
+
+  # ---------------- Unit tests ----------------
+  - {id: TST-069, type: Test, name: insert_repository units, owner: Claude Code, status: Draft, fields: {level: Unit, quality: Functional}, statement: "Unit tests", links: {verifies: [CODE-001]}}
+  - {id: TST-070, type: Test, name: tooltrace_reader units, owner: Claude Code, status: Draft, fields: {level: Unit, quality: Functional}, statement: "Unit tests", links: {verifies: [CODE-002]}}
+  - {id: TST-071, type: Test, name: paper_rectifier units, owner: Claude Code, status: Draft, fields: {level: Unit, quality: Functional}, statement: "Unit tests incl. synthetic skewed-paper images", links: {verifies: [CODE-003]}}
+  - {id: TST-072, type: Test, name: stepped_cavity units, owner: Claude Code, status: Draft, fields: {level: Unit, quality: Functional}, statement: "Unit tests incl. 16/29 mm case", links: {verifies: [CODE-004]}}
+  - {id: TST-073, type: Test, name: mesh_check units, owner: Claude Code, status: Draft, fields: {level: Unit, quality: Functional}, statement: "Unit tests with known-bad meshes", links: {verifies: [CODE-005]}}
+  - {id: TST-074, type: Test, name: recipe_engine units, owner: Claude Code, status: Draft, fields: {level: Unit, quality: Functional}, statement: "Unit tests incl. candidate-status propagation", links: {verifies: [CODE-006]}}
+  - {id: TST-075, type: Test, name: layout_validator units, owner: Claude Code, status: Draft, fields: {level: Unit, quality: Functional}, statement: "Unit tests per check type", links: {verifies: [CODE-007]}}
+  - {id: TST-076, type: Test, name: bin_exporter units, owner: Claude Code, status: Draft, fields: {level: Unit, quality: Functional}, statement: "Unit tests", links: {verifies: [CODE-008]}}
+  - {id: TST-077, type: Test, name: project_serializer units, owner: Claude Code, status: Draft, fields: {level: Unit, quality: Functional}, statement: "Round-trip tests", links: {verifies: [CODE-009]}}
