@@ -43,7 +43,7 @@ Jobs-to-be-Done is the right anchor: the job doesn't change when the prompt does
 A home mechanic with a 3D printer wants every hand tool to have a fitted, labeled place in a drawer. Need2Node turns that need into linked, checkable work for a product called the **Tool Insert Library and Bin Builder**. The first tool is an ICON 70446 flex ratchet in a Gridfinity bin.
 
 <p align="center">
-  <img src="assets/use-case-ratchet-bin.png" alt="Green, white and gray line drawing of an ICON 70446 flex ratchet seated in a two-piece 9 by 1 Gridfinity bin. The bin carries the Need2Node logo and the labels ICON G2 RATCHETS, 3/8 inch by 14 inch, and 70446. Shown in 3D, top, side and underside views, above a strip that runs from Need to Outcome to Capability to Result." width="100%">
+  <img src="assets/use-case-ratchet-bin.png" alt="Green, white and gray line drawing of an ICON 70446 flex ratchet seated in a 9 by 1 Gridfinity bin, with 3D, top, side and underside views, above a strip that runs from Need to Outcome to Capability to Result." width="100%">
 </p>
 
 <p align="center">
