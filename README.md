@@ -46,14 +46,6 @@ A home mechanic with a 3D printer wants every hand tool to have a fitted, labele
   <img src="assets/use-case-ratchet-bin.png" alt="Green, white and gray line drawing of an ICON 70446 flex ratchet seated in a 9 by 1 Gridfinity bin, with 3D, top, side and underside views, above a strip that runs from Need to Outcome to Capability to Result." width="100%">
 </p>
 
-<p align="center">
-  <a href="https://github.com/bozee/Need2Node/raw/main/models/icon-70446-gridfinity-bin.3mf"><img src="assets/buttons/download-3mf.svg" alt="Download 3MF" height="60"></a>
-  <a href="https://github.com/bozee/Need2Node/raw/main/models/icon-70446-gridfinity-bin.stl"><img src="assets/buttons/download-stl.svg" alt="Download STL" height="60"></a>
-  <a href="#print-it-on-a-bambu-lab-printer"><img src="assets/buttons/print-bambu.svg" alt="Print on a Bambu Lab printer" height="60"></a>
-</p>
-
-> **Candidate fit, not yet tested.** The pocket was drawn from photo-based charts and hasn't been printed. Check it against your ratchet before you print.
-
 Follow one thread from the need to the test that proves it was met:
 
 | Step in the chain | Artifact | What it says |
@@ -67,20 +59,6 @@ Follow one thread from the need to the test that proves it was met:
 | **Outcome test** | TST-004 | Print a bin, then record seating height and drive-post clearance |
 
 **Why it matters:** an AI agent could easily generate *a* bin. This thread tells it what a *good* bin is, and why the ratchet is split into regions with their own depths. The guardrail "never export a bin layout that has an unresolved validation error" (EJ-001) is a hard limit the agent can't trade away for speed.
-
-### Print it on a Bambu Lab printer
-1. Download the **3MF** with the button above.
-2. In Bambu Studio, choose **File → Import** and pick the file. Keep both pieces on one plate.
-3. Select your printer and filament, then slice. Leave supports off.
-4. Click **Print plate** to send it to your printer.
-5. Set the two pieces end to end on a Gridfinity baseplate. The baseplate holds them in line, so no glue is needed.
-
-| Piece | Grid | Size (mm) |
-|---|---|---|
-| Head end | 4 × 1, 6 units high | 167.5 × 41.5 × 42 |
-| Grip end | 5 × 1, 6 units high | 209.5 × 41.5 × 42 |
-
-The bin is split because a full 9 × 1 bin is about 378 mm long, and most Bambu Lab beds are 256 mm. The A1 mini's 180 mm bed is too small for the grip end.
 
 *This use case is a draft, and its numeric targets are proposals.*
 
@@ -154,11 +132,10 @@ metamodel.yaml          # layers, conventions, relationship verbs, type index, t
 types/*.atd.yaml        # one Artifact Type Definition (ATD) per type
 scripts/check.py        # consistency checker
 CLAUDE.md               # context for AI coding agents
-models/                 # printable files for the use case (3MF, STL)
 docs/ARCHITECTURE.md    # target architecture: model-agnostic core, MCP server, generated adapters, profiles
 docs/decisions/         # architecture decision records
 docs/BRAND.md           # colours, logo and type
-assets/                 # logo, banner, divider, buttons, screenshots and use-case image (SVG, PNG)
+assets/                 # logo, banner, divider, screenshots and use-case image (SVG, PNG)
 ```
 
 ## Quick start
