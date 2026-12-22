@@ -30,6 +30,7 @@ A dark content panel sitting over flat green blocks that stick out at the edges,
 | File | Use |
 |---|---|
 | `assets/logo.svg` | Square mark, for avatars and icons |
+| `assets/avatar.png`, `assets/avatar.svg` | Personal avatar for social profiles; not a replacement for the logo |
 | `assets/need2node-banner.png` | README header |
 | `assets/screen-*.png` | Screenshots of the model viewer |
 | `assets/banner.svg` | Previous header with the old logo; don't use for new work |
