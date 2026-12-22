@@ -6,5 +6,12 @@
 !/metamodel.yaml
 !/types/
 !/scripts/
+!/schema/
+!/src/
+!/cli/
+!/web/
+!/mcp/
+!/adapters/
+!/profiles/
 !/docs/
 !/assets/

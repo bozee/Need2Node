@@ -130,7 +130,14 @@ Market → Job → Job Step → Desired Outcome → Capability → Solution
 ```
 metamodel.yaml          # layers, conventions, relationship verbs, type index, tests, rules, views
 types/*.atd.yaml        # one Artifact Type Definition (ATD) per type
+schema/                 # generated JSON Schema (not started)
 scripts/check.py        # consistency checker
+src/                    # services: validate, trace, render, ownership guard (not started)
+cli/                    # n2n command line (not started)
+web/                    # web app (not started)
+mcp/                    # MCP server for AI agents (not started)
+adapters/               # generated files per model or harness (not started)
+profiles/               # optional compliance profiles (not started)
 CLAUDE.md               # context for AI coding agents
 docs/ARCHITECTURE.md    # target architecture: model-agnostic core, MCP server, generated adapters, profiles
 docs/decisions/         # architecture decision records

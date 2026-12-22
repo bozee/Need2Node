@@ -14,7 +14,8 @@ metamodel.yaml          # single source of truth: layers, conventions, verbs, ty
 types/*.atd.yaml        # one Artifact Type Definition (ATD) per type
 scripts/check.py        # consistency checker: python3 -I scripts/check.py metamodel.yaml
 docs/ARCHITECTURE.md    # target architecture; read before adding tooling
-docs/decisions/         # architecture decision records
+docs/decisions/         # architecture decision records; 0001 sets the folder layout
+schema/ src/ cli/ web/ mcp/ adapters/ profiles/   # not started; each README gives its purpose
 ```
 Status: metamodel v0.4.0. Only `types/capability.atd.yaml` is written so far; 28 ATDs remain.
 
