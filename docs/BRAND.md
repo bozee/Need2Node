@@ -3,7 +3,7 @@
 <p><img src="../assets/logo.svg" alt="Need2Node logo" width="96"></p>
 
 ## The mark
-An open ring (**the need**) linked to a solid green square (**the node**): from customer need to built work. Hard edges, no rounded corners, except the ring.
+Two interlocking slanted links: a green one (`#66FF10`) hooked into a white one, joining **need** to **node**. Show it on black or a very dark background.
 
 ## Colours
 | Role | Hex |

@@ -84,6 +84,24 @@ The bin is split because a full 9 × 1 bin is about 378 mm long, and most Bambu 
 
 *This use case is a draft, and its numeric targets are proposals.*
 
+## See the whole model as a mind map
+
+The tool drawer use case is modelled in full: **281 linked artifacts across all 29 types**, from one job down to planned code and tests. A viewer page is generated from the YAML, so you can start at any need and follow it down.
+
+<p align="center">
+  <img src="assets/screen-mind-map.png" alt="Need2Node mind map. Job step STEP-004 branches to its desired outcomes and to capability CAP-004, then to feature FEAT-005, which links to its criterion, user story and service. A card on the right shows the details of FEAT-005." width="100%">
+</p>
+
+- **Colour shows the layer:** problem, solution, implementation or test.
+- **The green path shows why something exists.** Here, feature FEAT-005 traces back through CAP-004 to the job step it serves.
+- **The card shows the detail:** the owner, status, targets and links in both directions.
+
+<p align="center">
+  <img src="assets/screen-model-overview.png" alt="Overview screen for the Tool Insert Library, defined in Need2Node: 281 artifacts, 29 of 29 types covered, 0 rule violations and 86 items that need approval, above a count of artifacts at each step from job to tests." width="100%">
+</p>
+
+The overview counts the artifacts at each step of the chain, along with any rule violations. It also shows how many items still need a person's approval: every artifact in this model is a draft today.
+
 ## How it fits with modern AI frameworks
 
 Today's AI tooling is very good at measuring, tracing and optimising agents. What it mostly assumes is that you already know what "good" looks like. Need2Node sits upstream of these tools and supplies that missing piece: an objective grounded in real customer needs, connected to everything built on it.
@@ -139,7 +157,7 @@ CLAUDE.md               # context for AI coding agents
 models/                 # printable files for the use case (3MF, STL)
 docs/ARCHITECTURE.md    # target architecture: model-agnostic core, MCP server, generated adapters, profiles
 docs/BRAND.md           # colours, logo and type
-assets/                 # logo, banner, divider, buttons and use-case image (SVG, PNG)
+assets/                 # logo, banner, divider, buttons, screenshots and use-case image (SVG, PNG)
 ```
 
 ## Quick start
